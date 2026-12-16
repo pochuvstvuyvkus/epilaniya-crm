@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CRM для салонов красоты</title>
+<meta name="claude:search" content="Лендинг CRM для индустрии красоты: журнал записи, сделки и воронка, переписка, абонементы, финансы, зарплата мастеров, каналы рекламы и онлайн-запись. Светлая бело-голубая страница с розовыми акцентами, ноутбуком и телефоном с экранами CRM, раскрывающимся меню возможностей, переключаемыми разделами, выбором формата салона, доской сделок с перетаскиванием и кликабельным виджетом записи. Похож на сайт сервиса онлайн-записи для салонов.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--bg:light-dark(#fff,#11181e);--soft:light-dark(#f7fbfd,#141d24);--card:light-dark(#edf4f8,#1b2730);--panel:light-dark(#fff,#1c2731);
+--sky:light-dark(#eaf8ff,#1f3644);--blue:light-dark(#cdecfe,#2a5870);--blue2:light-dark(#9eddf9,#4b97b8);--onblue:light-dark(#173e52,#e2f3fc);
+--ink:light-dark(#24353e,#dbe5eb);--ink2:light-dark(#596e79,#95a9b5);--line:light-dark(#dfe8ee,#2a3944);--input:light-dark(#cfdee6,#364955);
+--deep:light-dark(#173e52,#0d1c25);--rose:light-dark(#b1607e,#e39ab5);--rose-s:light-dark(#fff3f7,#2a1b23);--pink:light-dark(#fde4ed,#3b2231);
+--act:light-dark(#c2365f,#e0587f);--act-h:light-dark(#a92c51,#ec7598);
+--ok:light-dark(#226b53,#6ccda3);--ok-s:light-dark(#eaf7f1,#16302a);--warn:light-dark(#865c14,#e0b45e);--warn-s:light-dark(#fff7e8,#33280f);
+--info:light-dark(#276d8b,#7cc3e3);--info-s:light-dark(#eaf8ff,#18313e);--red-s:light-dark(#fff0f3,#35161e);
+--c1:#5aaed3;--c2:#4fae8c;--c3:#d1a35c;--c4:#d27a9b;--c5:#7f89c4;
+--frame:light-dark(#22303a,#05090c);--base:light-dark(#d7e1e7,#2c3a44);
+--sh:0 22px 48px -26px light-dark(rgba(23,62,82,.35),rgba(0,0,0,.75));--sh2:0 8px 22px -12px light-dark(rgba(23,62,82,.3),rgba(0,0,0,.7))}
+:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:92px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.02em;line-height:1.05}
+h1{font-size:clamp(36px,4.8vw,54px)}h2{font-size:clamp(30px,3.6vw,46px)}h3{font-size:22px;line-height:1.2}
+p{margin:0}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+.band{padding-block:clamp(56px,7vw,108px)}
+.muted{color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:14px;border:0;font-weight:600;font-size:16px;text-decoration:none;transition:background .2s,transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.act{background:var(--act);color:#fff}.act:hover{background:var(--act-h)}
+.soft{background:var(--blue);color:var(--onblue)}
+.ghostb{background:transparent;border:1px solid var(--input)}
+.sm{min-height:44px;padding:0 18px;font-size:15px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:var(--card);font-size:14px;white-space:nowrap}
+.lead{font-size:18px;color:var(--ink2);max-width:36em}
+.sec-h{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px}
+.sec-h .lead{max-width:30em}
+
+/* верхняя строка и шапка */
+.hd{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid transparent;transition:border-color .2s}
+.hd.scr{border-color:var(--line)}
+.hd-in{max-width:1240px;margin:auto;padding:10px max(16px,4vw);display:flex;align-items:center;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.mark{display:grid;place-items:center;width:34px;height:40px;border-radius:45% 45% 36% 36%;background:var(--rose-s);color:var(--rose);flex:none}
+.mark svg{width:24px;height:24px;stroke-width:1.4}
+.logo b{display:block;font-size:23px;letter-spacing:-.9px;line-height:1.1;font-weight:600}
+.logo small{display:block;font-size:13px;color:var(--ink2);line-height:1.2}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nv-b{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;border:0;background:none;font-size:15px;font-weight:500;text-decoration:none;color:var(--ink)}
+.nv-b:hover,.nv-b[aria-expanded=true]{background:var(--sky)}
+.nv-b svg{width:16px;height:16px;transition:transform .2s}.nv-b[aria-expanded=true] svg{transform:rotate(180deg)}
+.burger{display:none;place-items:center;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--panel);margin-left:auto}
+.mega{position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);width:min(1020px,calc(100% - 24px));background:var(--panel);border:1px solid var(--line);border-radius:24px;box-shadow:var(--sh);padding:20px;animation:drop .18s ease-out}
+.mega.nar{width:min(640px,calc(100% - 24px))}
+.mg-t{font-size:14px;color:var(--ink2);margin:4px 12px 8px}
+.mg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 12px}
+.mega.nar .mg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mg-i{display:flex;align-items:center;gap:12px;min-height:48px;padding:7px 10px;border-radius:14px;border:0;background:none;text-align:left;font-size:15px;font-weight:500;text-decoration:none;color:var(--ink);width:100%}
+.mg-i .ico{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--card);color:var(--info);flex:none;transition:background .2s,color .2s}
+.mg-i:hover{background:var(--sky)}.mg-i:hover .ico{background:var(--act);color:#fff}
+.mg-i span small{display:block;font-weight:400;font-size:13px;color:var(--ink2);line-height:1.35;margin-top:2px}
+.mg-foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.mg-foot .mg-i{align-items:flex-start}
+.mega.mob{max-height:calc(100dvh - 110px);overflow:auto}
+.mega.mob .mg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mega.mob .mob-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding:12px 4px 0;border-top:1px solid var(--line)}
+@keyframes drop{from{opacity:0;transform:translate(-50%,-6px)}to{opacity:1;transform:translate(-50%,0)}}
+
+/* первый экран */
+.hero{padding-top:clamp(28px,4vw,56px)}
+.hero-in{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .lead{margin:22px 0 30px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.brs{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:30px 0 0}
+.brs button{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 10px;border-radius:999px;background:var(--card);font-size:15px;border:0;transition:background .2s}
+.brs button:hover{background:var(--pink)}
+.brs svg{width:16px;height:16px;color:var(--rose)}
+.stage{position:relative;aspect-ratio:1.18;container-type:inline-size;font-size:clamp(11px,2.1cqw,15px)}
+.ring{position:absolute;left:50%;top:50%;translate:-50% -50%;border-radius:50%;border:1px solid var(--line);aspect-ratio:1}
+.ring.r1{width:52%;background:var(--sky);border:0}.ring.r2{width:78%}.ring.r3{width:104%;border-style:dashed}
+.laptop{position:absolute;left:3%;top:9%;width:79%}
+.lp-scr{background:var(--frame);border-radius:2.4cqw 2.4cqw .6cqw .6cqw;padding:1.3cqw 1.3cqw 1.7cqw}
+.lp-app{aspect-ratio:16/10.2;background:var(--soft);border-radius:.7cqw;overflow:hidden;display:grid;grid-template-columns:7.5% minmax(0,1fr);font-size:1.15cqw;line-height:1.25}
+.lp-base{height:2.3cqw;background:var(--base);border-radius:0 0 3cqw 3cqw;margin:0 -5%;position:relative}
+.lp-base::after{content:"";position:absolute;left:42%;right:42%;top:0;height:30%;background:color-mix(in srgb,var(--frame) 25%,transparent);border-radius:0 0 1cqw 1cqw}
+.lp-side{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:.9em;padding-top:1em}
+.lp-side .mk{width:2.4em;height:2.8em;border-radius:45% 45% 36% 36%;background:var(--rose-s);color:var(--rose);display:grid;place-items:center;margin-bottom:.6em}
+.lp-side .mk svg{width:1.8em;height:1.8em;stroke-width:1.5}
+.lp-side i,.lp-side .si{width:2.4em;height:2.4em;border-radius:.7em;display:grid;place-items:center;color:var(--ink2)}
+.lp-side .si svg{width:1.5em;height:1.5em}.lp-side .si.on{background:var(--blue);color:var(--onblue)}
+.lp-main{display:flex;flex-direction:column;padding:1.2em 1.3em;gap:.9em}
+.lp-top{display:flex;align-items:center;gap:.6em}
+.lp-top b{font-size:1.9em;letter-spacing:-.03em;margin-right:auto}
+.pill{display:inline-flex;align-items:center;gap:.4em;padding:.35em .8em;border:1px solid var(--input);border-radius:.7em;background:var(--panel);white-space:nowrap}
+.pill.bl{background:var(--blue);border-color:transparent;color:var(--onblue);font-weight:600}
+.pill svg{width:1.1em;height:1.1em}
+.jg{flex:1;display:grid;grid-template-columns:3.6em repeat(3,minmax(0,1fr));grid-template-rows:auto 1fr;background:var(--panel);border:1px solid var(--line);border-radius:.9em;overflow:hidden}
+.jg .hcell{padding:.6em .7em;border-bottom:1px solid var(--line);border-left:1px solid var(--line);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jg .hcell small{display:block;font-weight:400;color:var(--ink2)}
+.jg .hcell:first-child{border-left:0;color:var(--ink2);font-weight:400}
+.tcol{position:relative;color:var(--ink2)}
+.tcol span{position:absolute;left:.5em;translate:0 -50%}
+.jcol{position:relative;border-left:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0 calc(25% - 1px),var(--line) calc(25% - 1px) 25%)}
+.off{position:absolute;left:0;right:0;top:0;background:color-mix(in srgb,var(--card) 80%,transparent)}
+.r{position:absolute;left:4%;right:4%;border-radius:.55em;padding:.35em .5em;border-left:.28em solid var(--info);background:var(--info-s);overflow:hidden;white-space:nowrap}
+.r b{display:block;overflow:hidden;text-overflow:ellipsis}.r .tm{color:var(--info);font-weight:600}.r .sv{color:var(--ink2);overflow:hidden;text-overflow:ellipsis;display:block}
+.r.w{border-color:var(--warn);background:var(--warn-s)}.r.w .tm{color:var(--warn)}
+.r.ok{border-color:var(--ok);background:var(--ok-s)}.r.ok .tm{color:var(--ok)}
+.r.rd{border-color:var(--act);background:var(--red-s)}.r.rd .tm{color:var(--act)}
+.nw{display:inline-block;margin-left:.4em;padding:0 .5em;border-radius:99px;background:var(--rose-s);color:var(--rose);font-weight:600;font-size:.9em}
+.r.pop{animation:pop 9s infinite}
+.r.swap{animation:swap 9s infinite}.r.swap .tm{animation:swapt 9s infinite}
+.r.swap .st{position:relative}.r.swap .st i{font-style:normal;animation:fo 9s infinite}.r.swap .st i+i{position:absolute;left:0;animation:fi 9s infinite}
+.nowl{position:absolute;left:0;right:0;top:44%;height:2px;background:var(--act);z-index:2}
+.nowl::before{content:"";position:absolute;left:-.3em;top:-.3em;width:.8em;height:.8em;border-radius:50%;background:var(--act)}
+@keyframes pop{0%,22%{opacity:0;transform:scale(.8)}28%,88%{opacity:1;transform:none}95%,100%{opacity:0;transform:none}}
+@keyframes swap{0%,45%{background-color:var(--info-s);border-color:var(--info)}52%,100%{background-color:var(--ok-s);border-color:var(--ok)}}
+@keyframes swapt{0%,45%{color:var(--info)}52%,100%{color:var(--ok)}}
+@keyframes fo{0%,45%{opacity:1}52%,100%{opacity:0}}@keyframes fi{0%,45%{opacity:0}52%,100%{opacity:1}}
+@keyframes now{from{top:38%}to{top:62%}}
+.phone{position:absolute;right:1%;bottom:0;width:27%;aspect-ratio:9/18.6;background:var(--frame);border-radius:4.6cqw;padding:.9cqw;box-shadow:var(--sh)}
+.ph-s{height:100%;background:var(--panel);border-radius:3.8cqw;overflow:hidden;display:flex;flex-direction:column;gap:.75em;padding:2.6cqw 1.8cqw 2cqw;font-size:1.3cqw;line-height:1.25}
+.ph-s .notch{width:34%;height:1.4cqw;border-radius:99px;background:var(--frame);margin:-1.4cqw auto .3em}
+.ph-s b.tt{font-size:1.5em}
+.ph-s .opt{display:flex;justify-content:space-between;padding:.55em .7em;border-radius:.7em;background:var(--card)}
+.ph-days{display:grid;grid-template-columns:repeat(5,1fr);gap:.35em;text-align:center}
+.ph-days span{padding:.3em 0;border-radius:.6em;background:var(--card)}.ph-days span.on{background:var(--blue);color:var(--onblue);font-weight:600}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:.35em}
+.slots span{text-align:center;padding:.45em 0;border-radius:.6em;border:1px solid var(--line)}
+.slots span.x{color:var(--ink2);opacity:.45;text-decoration:line-through}
+
+@keyframes slot{0%,30%{background:var(--act);color:#fff;border-color:var(--act)}34%,100%{background:transparent;color:inherit;border-color:var(--line)}}
+.ph-s .go{margin-top:auto;text-align:center;padding:.7em;border-radius:.8em;background:var(--act);color:#fff;font-weight:600}
+.fl{position:absolute;display:flex;align-items:center;gap:.55em;padding:.45em 1em .45em .45em;background:var(--panel);border-radius:999px;box-shadow:var(--sh2);font-weight:500;white-space:nowrap;animation:float 6s ease-in-out infinite;z-index:3}
+.fl .ic{width:2.3em;height:2.3em;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:.85em}
+.fl .ic svg{width:1.35em;height:1.35em}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.teasers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(32px,5vw,56px)}
+.tz{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--card);border-radius:24px;padding:20px 22px 22px}
+.tz h3{font-size:20px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tz h3 svg{color:var(--act)}
+.tz p{color:var(--ink2);font-size:15px}
+.mini{position:relative;height:104px;margin-bottom:10px;flex:none}
+.m1{display:flex;align-items:center;gap:6px}
+.m1 span{flex:1;text-align:center;padding:12px 4px;border-radius:14px;background:var(--panel);font-size:14px;font-weight:500}
+.m1 span:nth-of-type(3){background:var(--act);color:#fff}
+.m1 svg{width:16px;height:16px;color:var(--ink2)}
+@keyframes hl{0%,30%{background:var(--act);color:#fff}34%,100%{background:var(--panel);color:var(--ink)}}
+.m2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.m2 div{border-radius:14px;background:color-mix(in srgb,var(--panel) 60%,transparent);padding:8px 10px;font-size:13px;color:var(--ink2);display:flex;align-items:center;gap:6px;align-self:stretch;flex-direction:column;align-items:flex-start}
+.m2 i{display:inline-block;width:8px;height:8px;border-radius:50%}
+.m2 .cd{position:absolute;top:36px;left:6px;width:calc(50% - 16px);background:var(--panel);border-radius:12px;padding:8px 10px;box-shadow:var(--sh2);font-size:13px;line-height:1.3;left:calc(50% + 10px)}
+.m2 .cd b{display:block;font-size:14px}
+@keyframes mv{0%,25%{left:6px}45%,80%{left:calc(50% + 10px)}100%{left:6px}}
+.m3{display:flex;flex-direction:column;gap:6px;justify-content:center}
+.m3 div{display:flex;align-items:center;gap:8px;font-size:14px;background:var(--panel);border-radius:12px;padding:6px 10px}
+
+.m3 i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:700;flex:none}
+.m3 em{font-style:normal;margin-left:auto;background:var(--act);color:#fff;border-radius:99px;padding:0 7px;font-size:12px;font-weight:600}
+@keyframes in3{0%{opacity:0;transform:translateY(8px)}10%,85%{opacity:1;transform:none}100%{opacity:0}}
+
+/* разделы */
+#sections{overflow-anchor:none}
+.sc{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:start}
+.sc-side h2{margin-bottom:14px}
+.sc-list{display:flex;flex-direction:column;gap:2px}
+.tb{display:flex;align-items:center;gap:12px;min-height:50px;padding:6px 14px 6px 7px;border-radius:15px;border:0;background:none;text-align:left;font-size:16px;font-weight:500;color:var(--ink2);transition:background .2s,color .2s}
+.tb .ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--card);color:var(--info);transition:background .2s,color .2s;flex:none}
+.tb:hover{color:var(--ink);background:var(--soft)}
+.tb[aria-selected=true]{background:var(--sky);color:var(--ink)}.tb[aria-selected=true] .ico{background:var(--act);color:#fff}
+.pn{background:var(--soft);border:1px solid var(--line);border-radius:30px;padding:clamp(18px,2.2vw,24px);display:flex;flex-direction:column;gap:16px}
+.pn>:last-child{flex:1 1 auto}
+.pn.in{animation:fade .35s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.pts{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px}
+.pts li{display:flex;gap:10px;font-size:14.5px;color:var(--ink2);line-height:1.4}
+.pts li svg{color:var(--act);width:18px;height:18px;margin-top:2px}
+.wg{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(14px,2vw,20px);box-shadow:var(--sh);flex:1;display:flex;flex-direction:column;gap:14px;font-size:14px}
+.wg-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.wg-top>b{font-size:20px;letter-spacing:-.02em;margin-right:auto}
+.dd{position:relative;display:inline-block}
+.dd-b{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 10px 0 14px;border:1px solid var(--input);border-radius:12px;background:var(--panel);font-size:15px;white-space:nowrap}
+.dd-b svg{width:16px;height:16px;color:var(--ink2);transition:transform .2s}.dd-b[aria-expanded=true] svg{transform:rotate(180deg)}
+.dd-l{position:absolute;top:calc(100% + 6px);left:0;min-width:100%;z-index:30;list-style:none;margin:0;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);max-height:300px;overflow:auto;white-space:nowrap;animation:dl .15s ease-out}
+.dd.rt .dd-l{left:auto;right:0}
+.dd-l li,.fm li{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px 12px;border-radius:10px;cursor:pointer;font-size:15px}
+.dd-l li:hover,.dd-l li.kb,.fm li:hover,.fm li.kb{background:var(--sky)}
+.dd-l li[aria-selected=true],.fm li[aria-selected=true]{font-weight:600}
+.dd-l li[aria-selected=true]::after,.fm li[aria-selected=true]::after{content:"";width:14px;height:8px;border-left:2px solid var(--act);border-bottom:2px solid var(--act);transform:rotate(-45deg) translateY(-2px)}
+@keyframes dl{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.kpis div{background:var(--soft);border-radius:14px;padding:10px 12px}
+.kpis small{display:block;color:var(--ink2);font-size:13px}.kpis b{font-size:19px;letter-spacing:-.02em;white-space:nowrap}
+.chart{width:100%;height:240px;display:block;overflow:visible}
+.chart .gl{stroke:var(--line);stroke-width:1}
+.chart .ln{fill:none;stroke-width:2.6;stroke-linecap:round}
+.chart .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.3s ease-out forwards}
+.chart text{font-size:12px;fill:var(--ink2);font-family:inherit}
+.chart text.lb{font-size:13px;font-weight:600}
+@keyframes draw{to{stroke-dashoffset:0}}
+/* журнал */
+.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.days button{flex:1 0 52px;border:0;border-radius:12px;background:var(--soft);padding:6px 0;display:grid;line-height:1.2;font-size:13px;color:var(--ink2);min-height:48px}
+.days button b{font-size:17px;color:var(--ink)}
+.days button[aria-pressed=true]{background:var(--blue);color:var(--onblue)}.days button[aria-pressed=true] b{color:var(--onblue)}
+.days button.td b{color:var(--act)}
+.jr{display:grid;grid-template-columns:48px repeat(var(--n),minmax(0,1fr));border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:13px}
+.jr .hcell{padding:8px 10px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jr .hcell small{display:block;font-weight:400;color:var(--ink2)}
+.jr .hcell:first-child{border-left:0}
+.jr .tcol,.jr .jcol{height:400px}
+.jr .r{font-size:12.5px;padding:4px 7px;line-height:1.3;white-space:normal}
+.jr .r b{white-space:nowrap}
+.jr .r.new{animation:pop2 .5s ease-out}
+@keyframes pop2{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+.jsum{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--ink2)}.jsum b{color:var(--ink)}
+/* запись */
+.win{display:grid;grid-template-columns:150px minmax(0,1fr) 230px;gap:14px;flex:1}
+.stp{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.stp li{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;color:var(--ink2);font-weight:500}
+.stp li.dn svg{color:var(--ok)}.stp li.on{background:var(--sky);color:var(--ink)}
+.stp li .n{width:20px;height:20px;border-radius:50%;border:1.6px solid currentColor;display:grid;place-items:center;font-size:12px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:14px;border:1.5px solid var(--line);border-radius:16px;background:var(--panel);text-align:left;min-height:96px;transition:border-color .2s,background .2s}
+.tile svg{color:var(--info);width:24px;height:24px}.tile b{font-size:15px}.tile small{color:var(--ink2);font-size:13px;margin-top:-6px}
+.tile[aria-checked=true]{border-color:var(--act);background:var(--rose-s)}.tile[aria-checked=true] svg{color:var(--act)}
+.chk{background:var(--soft);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.chk .ln2{display:flex;justify-content:space-between;gap:10px}
+.chk .ln2 span:last-child{white-space:nowrap}
+.chk hr{border:0;border-top:1px dashed var(--input);margin:4px 0;width:100%}
+.chk .tot{font-size:20px;font-weight:600}
+.chk .pay{color:var(--ink2)}
+.chk .btn{margin-top:auto;min-height:44px;font-size:15px}
+/* клиенты */
+.segs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.segs button{flex:none;border:0;border-radius:999px;background:var(--soft);min-height:38px;padding:0 14px;font-size:14px;color:var(--ink2)}
+.segs button[aria-pressed=true]{background:var(--blue);color:var(--onblue);font-weight:600}
+.cc-top{display:flex;align-items:center;gap:12px}
+.av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--pink);color:var(--rose);font-weight:600;flex:none}
+.cc-top b{font-size:19px;display:block}.cc-top small{color:var(--ink2)}
+.icb{margin-left:auto;width:44px;height:44px;border-radius:12px;border:0;background:var(--ok-s);color:var(--ok);display:grid;place-items:center;flex:none}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{padding:2px 10px;border-radius:99px;font-size:13px;background:var(--sky);color:var(--info)}
+.tag.rs{background:var(--rose-s);color:var(--rose)}.tag.gr{background:var(--ok-s);color:var(--ok)}.tag.yl{background:var(--warn-s);color:var(--warn)}
+.cc-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cc-k div{background:var(--soft);border-radius:12px;padding:8px 10px}.cc-k small{display:block;color:var(--ink2);font-size:13px}.cc-k b{font-size:17px;white-space:nowrap}
+.utabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
+.utabs button{flex:none;border:0;background:none;padding:10px 12px;font-weight:500;color:var(--ink2);border-bottom:2px solid transparent;margin-bottom:-1px;min-height:44px}
+.utabs button[aria-selected=true]{color:var(--ink);border-color:var(--act)}
+.lst{display:flex;flex-direction:column}
+.lst .it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 2px;border-bottom:1px solid var(--line)}
+.lst .it:last-child{border-bottom:0}
+.lst .it small{color:var(--ink2);font-size:13px}.lst .it .rt{text-align:right;white-space:nowrap}
+/* переписка */
+.chat{display:grid;grid-template-columns:250px minmax(0,1fr);border:1px solid var(--line);border-radius:16px;overflow:hidden;flex:1;min-height:440px}
+.cl{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.fold{display:flex;gap:4px;padding:8px;border-bottom:1px solid var(--line);overflow-x:auto}
+.fold button{flex:none;border:0;border-radius:10px;background:none;padding:6px 10px;font-size:13px;color:var(--ink2);min-height:36px}
+.fold button[aria-pressed=true]{background:var(--sky);color:var(--ink);font-weight:600}
+.fold em{font-style:normal;margin-left:4px;color:var(--act);font-weight:600}
+.crow{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:10px 12px;border:0;background:none;text-align:left;border-bottom:1px solid var(--line);width:100%}
+.crow:hover{background:var(--soft)}.crow[aria-current=true]{background:var(--sky)}
+.crow .av{width:36px;height:36px;font-size:13px;grid-row:span 2}
+.crow b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}.crow.un b{font-weight:700}
+.crow small{grid-column:2;color:var(--ink2);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crow .cnt{grid-row:span 2;background:var(--act);color:#fff;border-radius:99px;padding:0 7px;font-size:12px;font-weight:600}
+.chb{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600}
+.chb i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.th{display:flex;flex-direction:column;min-height:0;background:var(--soft)}
+.th-h{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel)}
+.th-h b{font-size:15px}.th-h a{margin-left:auto;font-size:13px;color:var(--info);text-decoration:none;font-weight:600;white-space:nowrap}
+.msgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px;max-height:330px}
+.bb{max-width:82%;padding:8px 12px;border-radius:14px;background:var(--panel);border:1px solid var(--line);font-size:14px;line-height:1.4;animation:fade .3s ease-out}
+.bb small{display:block;color:var(--ink2);font-size:12px;margin-top:2px;text-align:right}
+.bb.me{align-self:flex-end;background:var(--blue);border-color:transparent;color:var(--onblue)}.bb.me small{color:inherit;opacity:.75}
+.bb.call{display:flex;align-items:center;gap:10px;max-width:92%}
+.play{width:38px;height:38px;border-radius:50%;border:0;background:var(--ok);color:#fff;display:grid;place-items:center;flex:none}
+.wave{width:150px;height:28px}.wave path{fill:none;stroke-width:2;stroke-linecap:round}
+.wave .bg{stroke:var(--input)}.wave .fg{stroke:var(--act);stroke-dasharray:1;stroke-dashoffset:1}
+.wave.on .fg{animation:draw 8s linear forwards}
+.typing{align-self:flex-end;color:var(--ink2);font-size:13px}
+.tpl{display:flex;gap:6px;overflow-x:auto;padding:8px 10px 0;background:var(--panel);border-top:1px solid var(--line)}
+.tpl button{flex:none;border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:6px 12px;font-size:13px;min-height:36px}
+.tpl button:hover{border-color:var(--act);color:var(--act)}
+.inp{display:flex;gap:8px;padding:8px 10px 10px;background:var(--panel)}
+.inp div{flex:1;border:1px solid var(--input);border-radius:12px;padding:9px 12px;color:var(--ink2);font-size:14px}
+.inp button{width:42px;height:42px;border-radius:12px;border:0;background:var(--act);color:#fff;display:grid;place-items:center}
+/* задачи */
+.hints{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.hint{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--panel);text-align:left;display:flex;flex-direction:column;gap:2px}
+.hint b{font-size:22px;letter-spacing:-.02em}.hint small{color:var(--ink2);font-size:13px;line-height:1.3}
+.hint[aria-pressed=true]{border-color:var(--act);background:var(--rose-s)}
+.trow{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line);animation:fade .3s}
+.trow:last-child{border-bottom:0}
+.cb{width:24px;height:24px;border-radius:8px;border:1.8px solid var(--input);background:var(--panel);display:grid;place-items:center;padding:0;grid-row:span 2}
+.cb svg{width:16px;height:16px;opacity:0;color:#fff}
+.trow.dn .cb{background:var(--ok);border-color:var(--ok)}.trow.dn .cb svg{opacity:1}
+.trow.dn b{text-decoration:line-through;color:var(--ink2)}
+.trow small{color:var(--ink2);font-size:13px;grid-column:2}
+.trow .due{grid-row:span 2;text-align:right;font-size:13px;color:var(--ink2);white-space:nowrap}
+.ctl{display:inline-block;margin-left:6px;padding:0 8px;border-radius:99px;background:var(--warn-s);color:var(--warn);font-size:12px;font-weight:600;vertical-align:1px}
+.tboard{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tboard>div{background:var(--soft);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:250px}
+.tboard h4{margin:0 0 2px;font-size:14px;color:var(--ink2);font-weight:600}
+.tcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px;height:74px;display:flex;flex-direction:column;justify-content:space-between}
+.tcard b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tcard small{color:var(--ink2);font-size:13px}
+.seg{display:inline-flex;background:var(--card);border-radius:13px;padding:4px;flex:none}
+.seg button{border:0;background:none;min-height:38px;padding:0 14px;border-radius:10px;font-weight:500;color:var(--ink2);font-size:14px}
+.seg button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+/* абонементы */
+.pk{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;flex:1}
+.pkc{border-radius:18px;padding:16px;background:linear-gradient(135deg,var(--sky),var(--rose-s));display:flex;flex-direction:column;gap:12px}
+.pkc .hdl{display:flex;justify-content:space-between;align-items:start;gap:10px}
+.pkc .hdl b{font-size:18px;line-height:1.25}
+.st{padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600;background:var(--ok-s);color:var(--ok);white-space:nowrap}
+.st.fz{background:var(--info-s);color:var(--info)}.st.ar{background:var(--card);color:var(--ink2)}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.dots i{aspect-ratio:1;border-radius:50%;border:2px solid var(--rose);display:block;transition:background .3s}
+.dots i.u{background:var(--rose)}
+.pkc .k3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pkc .k3 div{background:color-mix(in srgb,var(--panel) 75%,transparent);border-radius:12px;padding:8px 10px}.pkc .k3 small{display:block;color:var(--ink2);font-size:13px}.pkc .k3 b{white-space:nowrap}
+.pkc .row .btn{min-height:42px;font-size:14px;padding:0 14px}
+.pks{display:flex;flex-direction:column;gap:10px}
+.box{background:var(--soft);border-radius:16px;padding:12px 14px}
+.box h4{margin:0 0 6px;font-size:15px}
+.pay3 .it{grid-template-columns:22px minmax(0,1fr) auto;align-items:center}
+.ok-i{color:var(--ok)}.wait-i{color:var(--warn)}
+/* финансы */
+.kass{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kas{border-radius:16px;padding:12px 14px;background:var(--soft);display:flex;flex-direction:column;gap:4px}
+.kas small{color:var(--ink2);display:flex;align-items:center;gap:6px;font-size:13px}.kas small svg{width:16px;height:16px;color:var(--info)}
+.kas b{font-size:21px;letter-spacing:-.02em;white-space:nowrap}
+.fin2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.feed .it{animation:fade .4s}
+/* зарплата */
+.pr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;flex:1}
+.prs{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px}
+.prs b{font-size:34px;letter-spacing:-.03em}
+.prs .tag{font-size:13px}
+.prc .chart{height:200px}
+/* каналы */
+.chain{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.chain div{position:relative;background:var(--soft);border-radius:14px;padding:10px 12px}
+.chain div:not(:last-child)::after{content:"";position:absolute;right:-7px;top:50%;width:8px;height:8px;border-top:2px solid var(--input);border-right:2px solid var(--input);transform:translate(0,-50%) rotate(45deg);z-index:1}
+.chain small{display:block;color:var(--ink2);font-size:13px}.chain b{font-size:18px;white-space:nowrap}.chain em{display:block;font-style:normal;font-size:12px;color:var(--ok)}
+.chain .pk2{background:var(--rose-s)}.chain .pk2 b{color:var(--act)}
+.srcs{width:100%;border-collapse:collapse;font-size:14px}
+.srcs th{font-weight:500;color:var(--ink2);font-size:13px;text-align:right;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.srcs td{padding:8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.srcs th:first-child,.srcs td:first-child{text-align:left}
+.srcs tr:last-child td{border-bottom:0;font-weight:600}
+.spk{width:90px;height:26px;display:block;margin-left:auto}.spk path{fill:none;stroke-width:2;stroke-linecap:round}
+.scroll{overflow-x:auto}
+/* сотрудники */
+.emp{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.emp .av{background:var(--sky);color:var(--info)}
+.emp b{font-size:18px;display:block}
+.rows{display:flex;gap:6px;flex-wrap:wrap}
+.rows span{padding:6px 12px;border-radius:10px;background:var(--soft);font-size:13px;color:var(--ink2)}.rows span.on{background:var(--blue);color:var(--onblue);font-weight:600}
+.sched{display:grid;grid-template-columns:110px repeat(7,minmax(54px,1fr));gap:4px;font-size:13px;min-width:560px}
+.sched>div{padding:8px 6px;border-radius:10px;text-align:center;white-space:nowrap}
+.sched .h{color:var(--ink2);font-weight:500}.sched .h.td{color:var(--act);font-weight:700}
+.sched .nm{text-align:left;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.sched .sh{background:var(--sky);color:var(--info);font-weight:600}.sched .sh.ev{background:var(--rose-s);color:var(--rose)}
+.sched .ofd{background:var(--soft);color:var(--ink2)}
+.sched .tdc{box-shadow:inset 0 0 0 2px var(--act)}
+
+/* форматы */
+.nch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);margin-top:36px;align-items:center}
+.nl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+.nb{display:flex;align-items:center;min-height:66px;padding:8px 14px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;text-align:left;font-size:clamp(17px,1.7vw,21px);font-weight:500;color:var(--ink);transition:background .2s,color .2s,border-radius .2s}
+.nb:hover{color:var(--act)}
+.nb[aria-selected=true]{background:var(--rose-s);color:var(--act);border-radius:16px;border-color:transparent}
+.nf{margin-top:26px;grid-template-columns:minmax(0,1fr)}
+.nf li{font-size:16px}
+.nstage{position:relative;aspect-ratio:1.08;border-radius:34px;background:var(--sky);overflow:hidden;font-size:15px}
+.nstage .bgf{position:absolute;right:-12%;bottom:-16%;width:70%;height:70%;color:var(--blue);opacity:.9}
+.nstage .bgf svg{width:100%;height:100%;stroke-width:.8}
+.nstage .rg{position:absolute;left:50%;top:50%;translate:-50% -50%;width:76%;aspect-ratio:1;border-radius:50%;border:1px dashed var(--blue2);opacity:.6}
+.ncd{position:absolute;background:var(--panel);border-radius:20px;padding:14px 16px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:8px;animation:pop3 .5s ease-out both,float 7s ease-in-out .5s infinite}
+.ncd small{color:var(--ink2);font-size:13px}
+.ncd .sr{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line)}
+.ncd .sr:last-of-type{border-bottom:0}
+.ncd .sr span small{display:block}
+.ncd .sr b{white-space:nowrap}
+.ncd .mini-b{align-self:flex-start;padding:8px 14px;border-radius:12px;background:var(--act);color:#fff;font-weight:600;font-size:14px}
+.ncd.s1{left:5%;top:25%;width:49%}
+.ncd.s2{right:5%;top:6%;width:39%;animation-delay:.12s,.6s;flex-direction:row;align-items:flex-start;gap:10px}
+.ncd.s2 .ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--rose-s);color:var(--act);flex:none}
+.ncd.s2 b{display:block;font-size:14px}.ncd.s2 span{font-size:13px;line-height:1.35}
+.ncd.s3{right:5%;bottom:7%;width:43%;animation-delay:.24s,.7s}
+.ncd.s3 .dots{grid-template-columns:repeat(var(--k),1fr)}
+.ncd.s4{left:5%;bottom:7%;max-width:44%;flex-direction:row;align-items:center;gap:10px;padding:10px 16px 10px 10px;border-radius:999px;animation-delay:.36s,.8s}
+.ncd.s4 .av{width:40px;height:40px;font-size:15px}
+.ncd.s4 b{display:block;font-size:15px;line-height:1.2}
+@keyframes pop3{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+
+/* сделки */
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px}
+.fact{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--ink2)}
+.fact .ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--rose-s);color:var(--act);flex:none}
+.fact b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
+.kb-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.kb-top b{font-size:20px}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(210px,1fr);gap:10px;overflow-x:auto;padding:4px 2px 10px;margin-top:16px;overscroll-behavior-x:contain}
+.col{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:10px;min-height:440px;display:flex;flex-direction:column;gap:8px;transition:background .2s,border-color .2s}
+.col.over{background:var(--sky);border-color:var(--blue2)}
+.col-h{display:flex;align-items:flex-start;gap:8px;font-weight:600;font-size:14px;padding:2px 4px 4px;line-height:1.25;min-height:42px}
+.col-h .dot{width:10px;height:10px;border-radius:50%;flex:none;margin-top:4px}
+.col-h .n{margin-left:auto;color:var(--ink2);font-weight:500}
+.col-sum{font-size:13px;color:var(--ink2);padding:0 4px 4px}
+.dl{height:96px;flex:none;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:9px 11px;display:flex;flex-direction:column;gap:2px;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-x pan-y;font-size:14px;text-align:left;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:box-shadow .2s,border-color .2s}
+.dl:hover{border-color:var(--blue2);box-shadow:var(--sh2)}
+.dl b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dl .sv{color:var(--ink2);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dl .ft{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13px;color:var(--ink2)}
+.src{padding:1px 8px;border-radius:99px;background:var(--card);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dl.drag{opacity:.3}
+.dl.flash{animation:flash 1.2s ease-out}
+@keyframes flash{0%{border-color:var(--act);box-shadow:0 0 0 4px var(--rose-s)}100%{border-color:var(--line);box-shadow:none}}
+.ghost{position:fixed;z-index:200;pointer-events:none;box-shadow:var(--sh);transform:rotate(2.5deg);cursor:grabbing}
+.fm{position:fixed;z-index:210;list-style:none;margin:0;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);overflow:auto;animation:dl .15s ease-out;min-width:250px}
+.fm .fmh{font-size:13px;color:var(--ink2);padding:6px 12px 4px;cursor:default}
+.fm .fmh:hover{background:none}
+.fm i{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:10px;flex:none}
+.fm li span{display:flex;align-items:center}
+
+/* онлайн-запись */
+.bkw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:clamp(16px,3vw,40px);align-items:center}
+.bk-side{align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.bk-side .lnk{margin-top:0}
+.bk-feed{margin-top:22px;display:flex;flex-direction:column;gap:8px}.bk-feed>b{font-size:18px;margin-bottom:2px}
+.bfr{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-radius:16px;background:var(--soft);border:1px solid var(--line);transition:background .4s}
+.bfr .tm{font-weight:600;font-size:13px;color:var(--info);background:var(--sky);border-radius:10px;padding:6px 4px;text-align:center;line-height:1.25}
+.bfr b{display:block;font-weight:600}.bfr small{display:block;color:var(--ink2);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bfr .tg{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.bfr .st{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--pink);color:var(--act);white-space:nowrap}
+.bfr.fr{background:var(--ok-s);border-color:transparent;animation:fade .4s}
+.bkw .ph-wrap{padding:0}.bkw .ph-wrap::before{width:min(100%,340px)}
+.bkw .phn{height:600px;width:min(100%,300px)}
+.lnk{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:26px}
+.toast{margin-top:20px;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:var(--ok-s);color:var(--ok);font-weight:500;animation:fade .4s;max-width:460px}
+.toast svg{flex:none}
+.ph-wrap{position:relative;display:grid;place-items:center;padding:24px 0}
+.ph-wrap::before{content:"";position:absolute;width:min(100%,440px);aspect-ratio:1;border-radius:50%;background:var(--pink);z-index:0}
+.phn{position:relative;z-index:1;width:min(100%,330px);height:660px;background:var(--frame);border-radius:46px;padding:10px;box-shadow:var(--sh)}
+.phn-s{height:100%;border-radius:37px;background:var(--panel);overflow:hidden;display:flex;flex-direction:column;color:var(--ink)}
+.phn-s .notch{width:96px;height:24px;border-radius:99px;background:var(--frame);margin:8px auto 6px;flex:none}
+.bk-h{display:flex;align-items:center;gap:8px;padding:6px 14px 10px;border-bottom:1px solid var(--line)}
+.bk-h button{width:40px;height:40px;border-radius:12px;border:0;background:var(--soft);display:grid;place-items:center;flex:none}
+.bk-h b{font-size:17px;display:block;line-height:1.2}.bk-h small{color:var(--ink2);font-size:13px}
+.bk-dots{display:flex;gap:5px;margin-left:auto}.bk-dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.bk-dots i.on{background:var(--act);width:18px;border-radius:99px}
+.bk-b{flex:1;overflow:auto;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.bk-b.in{animation:fade .3s}
+.op{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:10px 12px;border:1.5px solid var(--line);border-radius:16px;background:var(--panel);text-align:left;font-size:15px}
+.op:hover{border-color:var(--blue2)}
+.op .av{width:38px;height:38px;font-size:14px}
+.op small{display:block;color:var(--ink2);font-size:13px}
+.op .pr2{margin-left:auto;white-space:nowrap;font-weight:600}
+.op[aria-pressed=true]{border-color:var(--act);background:var(--rose-s)}
+.op .bx{width:22px;height:22px;border-radius:7px;border:1.8px solid var(--input);display:grid;place-items:center;flex:none}
+.op[aria-pressed=true] .bx{background:var(--act);border-color:var(--act);color:#fff}.op .bx svg{width:15px;height:15px;opacity:0}.op[aria-pressed=true] .bx svg{opacity:1}
+.bk-days{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.bk-days button{border:0;border-radius:12px;background:var(--soft);padding:6px 0;display:grid;font-size:12px;color:var(--ink2);line-height:1.2;min-height:50px}
+.bk-days button b{font-size:17px;color:var(--ink)}
+.bk-days button[aria-pressed=true]{background:var(--blue);color:var(--onblue)}.bk-days button[aria-pressed=true] b{color:var(--onblue)}
+.bk-sl{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.bk-sl button{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);font-weight:500}
+.bk-sl button:disabled{opacity:.4;text-decoration:line-through;cursor:default}
+.bk-sl button[aria-pressed=true]{background:var(--act);border-color:var(--act);color:#fff}
+.bk-f{padding:10px 14px 18px;border-top:1px solid var(--line)}
+.bk-f .btn{width:100%}
+.bk-f .btn:disabled{opacity:.45;cursor:default;transform:none}
+.done{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding-top:24px}
+.done .big{width:72px;height:72px;border-radius:50%;background:var(--ok-s);color:var(--ok);display:grid;place-items:center}
+.done .big svg{width:36px;height:36px}
+.done b{font-size:20px}
+.sumr{width:100%;text-align:left;background:var(--soft);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.sumr div{display:flex;justify-content:space-between;gap:10px}.sumr span:first-child{color:var(--ink2)}.sumr span:last-child{text-align:right}
+
+/* бенто */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:40px}
+.bx1{grid-column:span 3}.bx2{grid-column:span 3}.bx3,.bx4,.bx5{grid-column:span 2}
+.bc{background:var(--card);border-radius:28px;padding:clamp(20px,2.4vw,28px);display:flex;flex-direction:column;gap:10px;overflow:hidden;min-height:330px}
+.bc h3{font-size:24px}.bc p{color:var(--ink2);font-size:15px;max-width:34em}
+.bc.bx5{background:var(--rose-s)}
+.bv{margin-top:auto;position:relative;min-height:150px}
+.evt{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:14px;background:var(--panel);box-shadow:var(--sh2);font-weight:600;font-size:14px}
+.evt i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.rul{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.rul span{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:12px;background:var(--panel);font-size:14px;opacity:0;animation:in3 7s infinite}
+.rul span svg{width:16px;height:16px;color:var(--act)}
+.rul span:nth-child(2){animation-delay:.7s}.rul span:nth-child(3){animation-delay:1.4s}.rul span:nth-child(4){animation-delay:2.1s}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);align-items:center;gap:6px}
+.flow .src3{display:flex;flex-direction:column;gap:6px}
+.flow .src3 span{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:12px;background:var(--panel);font-size:14px;animation:float 5s ease-in-out infinite}
+.flow .src3 span:nth-child(2){animation-delay:1s}.flow .src3 span:nth-child(3){animation-delay:2s}
+.flow .src3 svg{width:16px;height:16px;color:var(--info)}
+.flow>svg{width:30px;height:30px;color:var(--act)}
+.dcard{background:var(--panel);border-radius:16px;padding:12px 14px;box-shadow:var(--sh2);font-size:14px;display:flex;flex-direction:column;gap:4px}
+.dcard .stg{position:relative;height:1.4em;font-weight:600}
+.dcard .stg span{position:absolute;left:0;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.dcard .stg span i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.dcard .stg span:first-child{animation:fo 7s infinite}.dcard .stg span+span{animation:fi 7s infinite}
+.dcard small{color:var(--ink2);display:flex;justify-content:space-between;gap:8px}
+.dcard small b{color:var(--ink);font-weight:500;animation:fi 7s infinite}
+.mrg{position:relative;height:150px}
+.mrg .c{position:absolute;top:18px;width:46%;background:var(--panel);border-radius:14px;padding:10px 12px;box-shadow:var(--sh2);font-size:13px;line-height:1.35}
+.mrg .c b{display:block;font-size:14px}
+.mrg .a{left:0;animation:ml 6s ease-in-out infinite}.mrg .b{right:0;animation:mr 6s ease-in-out infinite}
+.mrg .res{position:absolute;left:50%;bottom:0;translate:-50% 0;white-space:nowrap;opacity:0;animation:fi2 6s infinite}
+@keyframes ml{0%,25%{left:0}50%,85%{left:27%}100%{left:0}}
+@keyframes mr{0%,25%{right:0;opacity:1}50%,85%{right:27%;opacity:0}100%{right:0;opacity:1}}
+@keyframes fi2{0%,50%{opacity:0}58%,85%{opacity:1}95%,100%{opacity:0}}
+.pay-l svg{width:100%;height:140px;display:block}
+.pay-l .lnp{fill:none;stroke:var(--act);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:drawl 6s ease-out infinite}
+.pay-l .pl{fill:none;stroke:var(--input);stroke-width:2;stroke-dasharray:5 6}
+@keyframes drawl{0%{stroke-dashoffset:1}60%,100%{stroke-dashoffset:0}}
+.rep{display:flex;align-items:center;gap:16px}
+.rep .bb{background:var(--panel);border:0;box-shadow:var(--sh2);animation:none}
+.ring2{width:92px;height:92px;flex:none;position:relative}
+.ring2 svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring2 circle{fill:none;stroke-width:8}
+.ring2 .t{stroke:var(--pink)}.ring2 .p{stroke:var(--act);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;animation:cd 8s linear infinite}
+.ring2 b{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;text-align:center;line-height:1.1}
+@keyframes cd{to{stroke-dashoffset:1}}
+.taskc{margin-top:12px;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:var(--panel);color:var(--act);font-weight:500;box-shadow:var(--sh2);font-size:14px;animation:float 5s ease-in-out infinite}
+
+/* роли */
+.rl-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(28px,5vw,72px);align-items:center}
+.rls{display:flex;flex-direction:column;gap:8px;margin-top:28px}
+.rlb{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:18px;border:1.5px solid var(--line);background:var(--panel);text-align:left;min-height:64px;transition:border-color .2s,background .2s}
+.rlb .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--card);color:var(--info);flex:none}
+.rlb b{display:block;font-size:17px}.rlb small{color:var(--ink2);font-size:14px;display:block;line-height:1.35}
+.rlb[aria-pressed=true]{border-color:var(--act);background:var(--rose-s)}.rlb[aria-pressed=true] .ico{background:var(--act);color:#fff}
+.ph-wrap.bl::before{background:var(--sky)}
+.rs-h{display:flex;align-items:center;gap:10px;padding:4px 16px 12px;border-bottom:1px solid var(--line)}
+.rs-h .mark{width:30px;height:35px}.rs-h .mark svg{width:20px;height:20px}
+.rs-h b{font-size:16px;display:block;line-height:1.2}.rs-h small{font-size:13px;color:var(--ink2)}
+.rs-h button{margin-left:auto;width:42px;height:42px;border-radius:12px;border:0;background:var(--soft);display:grid;place-items:center}
+.rs-b{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--soft)}
+.rs-b.in{animation:fade .3s}
+.rc{background:var(--panel);border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line)}
+.rc .ico{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--sky);color:var(--info);flex:none}
+.rc b{display:block;font-size:15px;line-height:1.3}.rc small{color:var(--ink2);font-size:13px;line-height:1.4;display:block;margin-top:2px}
+.rc.big{flex-direction:column;gap:4px}
+.rc.big .sum{font-size:32px;font-weight:600;letter-spacing:-.03em}
+.mon{display:flex;flex-direction:column}
+.mon div{display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid var(--line);font-size:14px}.mon div:last-child{border:0}
+.phn.dk .phn-s{color-scheme:dark}
+
+/* подключения */
+.conn{background:var(--sky);border-radius:36px;padding:clamp(28px,4.5vw,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;overflow:hidden}
+.conn .lead{margin-top:16px}
+.intl{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-direction:column;gap:4px}
+.intl li{display:flex;gap:12px;align-items:center;padding:9px 12px;border-radius:14px;transition:background .2s,box-shadow .2s;font-size:14px;line-height:1.4;color:var(--ink2)}
+.intl li b{color:var(--ink);font-weight:600;display:block;font-size:16px;line-height:1.3}
+.intl li.on{background:var(--panel);box-shadow:var(--sh2)}
+.intl li .ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:12px;flex:none}
+.intl li .ic svg{width:16px;height:16px}
+.cloud{position:relative;aspect-ratio:1;max-width:520px;width:100%;margin:auto;container-type:inline-size}
+.cloud .rg{position:absolute;left:50%;top:50%;translate:-50% -50%;border-radius:50%;border:1px solid rgba(39,109,139,.16);aspect-ratio:1}
+.cloud .hub{position:absolute;left:50%;top:50%;translate:-50% -50%;width:30%;aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 14px rgba(255,255,255,.7),0 0 0 30px rgba(255,255,255,.4)}
+.cloud .hub .mark{width:42%;height:50%;background:var(--rose-s);color:#b1607e}.cloud .hub .mark svg{width:60%;height:60%}
+.cloud button{position:absolute;display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:999px;border:0;background:#fff;color:#24353e;font-weight:600;font-size:clamp(12px,2.8cqw,15px);white-space:nowrap;box-shadow:0 10px 24px -12px rgba(23,62,82,.45);animation:float 6s ease-in-out infinite;transition:box-shadow .2s;translate:-50% -50%}
+.cloud button .ic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700}
+.cloud button .ic svg{width:17px;height:17px}
+.cloud button[aria-pressed=true]{box-shadow:0 0 0 4px #f08aaa,0 10px 24px -12px rgba(23,62,82,.45)}
+
+/* переход */
+.mv-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:40px}
+.ill{position:relative;aspect-ratio:1.2;width:100%}
+.ill svg.ln3{position:absolute;inset:0;width:100%;height:100%}
+.ill svg.ln3 path{fill:none;stroke:var(--input);stroke-width:.5;stroke-dasharray:2 1.5}
+.ill svg.ln3 circle{fill:var(--act)}
+.sb{position:absolute;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:var(--sh2);font-size:14px;width:40%}
+.sb b{display:block;font-size:16px;margin-bottom:6px}
+.sb span{display:flex;align-items:center;gap:6px;color:var(--ink2);font-size:13px;line-height:1.6}
+.sb span svg{width:14px;height:14px;color:var(--ok)}
+.sb.y{left:0;top:2%}.sb.a{left:0;bottom:4%}
+.sb.e{right:0;top:28%;width:42%;background:var(--rose-s);border-color:transparent}
+.sb.e .hdr{display:flex;align-items:center;gap:8px;margin-bottom:6px}.sb.e .mark{width:28px;height:33px}.sb.e .mark svg{width:19px;height:19px}
+.sb.e .hdr b{margin:0}
+.steps3{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0}
+.steps3 li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;position:relative;padding-bottom:28px}
+.steps3 li:not(:last-child)::before{content:"";position:absolute;left:25px;top:52px;bottom:0;border-left:2px dashed var(--input)}
+.steps3 .ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--sky);color:var(--info)}
+.steps3 .ico svg{width:24px;height:24px}
+.steps3 b{display:block;font-size:19px;margin:4px 0 4px}
+.steps3 p{color:var(--ink2)}
+.steps3 .fig{display:inline-block;margin-top:8px;padding:4px 12px;border-radius:999px;background:var(--rose-s);color:var(--act);font-weight:600;font-size:14px}
+
+/* цифры */
+.nums{background:var(--rose-s)}
+.cta-in{max-width:780px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.nums .lead{margin:18px 0 28px}
+.cta-in .row{justify-content:center}
+.nc:nth-child(2){transform:translateY(22px)}.nc:nth-child(4){transform:translateY(22px)}
+
+/* подвал */
+footer{background:var(--soft);border-top:1px solid var(--line);padding:44px 0 36px;font-size:15px}
+.ft{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,1fr));gap:28px}
+.ft h4{margin:0 0 10px;font-size:15px}
+.ft ul{list-style:none;padding:0;margin:0;columns:2;column-gap:20px}
+.ft li{margin-bottom:6px;break-inside:avoid}
+.ft li button,.ft li a{border:0;background:none;padding:0;color:var(--ink2);text-decoration:none;font-size:15px;text-align:left}
+.ft li button:hover,.ft li a:hover{color:var(--act)}
+.ft .note{margin-top:14px;color:var(--ink2);font-size:14px;max-width:28em}
+.ft .bot{grid-column:1/-1;border-top:1px solid var(--line);padding-top:18px;color:var(--ink2);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+@media (min-width:961px){
+ .sc{--pnh:clamp(500px,calc(100vh - 112px),700px);align-items:stretch}
+ .sc-side{height:var(--pnh);display:flex;flex-direction:column}
+ .sc-side h2{font-size:clamp(28px,2.6vw,38px);line-height:1.1}
+ .sc-list{flex:1;min-height:0}
+ .tb{flex:1 1 0;min-height:32px;max-height:48px;padding:3px 12px 3px 5px;font-size:15px;border-radius:13px}
+ .tb .ico{width:30px;height:30px;border-radius:10px}.tb .ico svg{width:17px;height:17px}
+ .pn{height:var(--pnh);overflow:hidden}
+ .pn>.wg{flex:1 1 0;min-height:0;overflow:hidden}
+ .wg>:last-child{flex:1 1 0;min-height:0}
+ #p-overview .chart{height:auto}
+ #p-journal .jr{grid-template-rows:auto minmax(260px,1fr);overflow:auto}
+ #p-journal .jr .tcol,#p-journal .jr .jcol{height:auto}
+ .bkw{flex:1 1 0;min-height:0;align-items:stretch}.bkw .ph-wrap{min-height:0;height:100%;display:flex;align-items:center;justify-content:center}.bkw .phn{height:100%;max-height:600px}
+ .win{grid-template-columns:minmax(0,1fr) 230px;align-content:start}.win .stp{grid-column:1/-1;flex-direction:row;overflow-x:auto}.win .stp li{flex:none}
+ .win .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.win .tile{min-height:0;padding:10px 12px;gap:6px}.win .tile small{margin-top:-3px}.win .stp li{padding:8px 10px}
+ .bk-side{overflow:hidden}
+ #c-card{overflow:auto}
+ #p-deals .board{margin-top:0;align-items:stretch}#p-deals .col{min-height:0;overflow:auto}
+ #p-chats .chat{min-height:0}#p-chats .msgs{max-height:none}#ch-list{overflow:auto;min-height:0;flex:1}
+ #t-body{overflow:auto}
+ #p-finance .fin2{min-height:0}#p-finance .box{display:flex;flex-direction:column;min-height:0}#p-finance .box .lst{overflow:auto;min-height:0}
+ #p-payroll .pr{min-height:0}#p-payroll .prc{display:flex;flex-direction:column;min-height:0}#p-payroll .prc .chart{flex:1 1 0;height:auto;min-height:120px}#p-payroll .box{overflow:auto}
+ #p-channels .scroll,#p-staff .scroll{overflow:auto}
+ #p-packages .pk{min-height:0;overflow:auto}
+}
+@media (max-width:1100px){
+ .win{grid-template-columns:minmax(0,1fr) 220px}.win .stp{grid-column:1/-1;flex-direction:row;overflow-x:auto}.win .stp li{flex:none}
+ .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .chain{grid-template-columns:repeat(3,minmax(0,1fr))}.chain div:nth-child(3)::after{display:none}
+ .hints{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:960px){
+ .nav{display:none}.burger{display:grid}.hd .act.sm{display:none}
+ .hero-in,.bkw,.rl-in,.conn,.mv-in{grid-template-columns:minmax(0,1fr)}
+ .stage{max-width:640px;width:100%;margin:8px auto 0}
+ .teasers{grid-template-columns:minmax(0,1fr)}
+ .sc{grid-template-columns:minmax(0,1fr);gap:16px}.sc-side h2{margin-bottom:16px}
+ .sc-list{flex-direction:row;overflow-x:auto;position:static;scroll-snap-type:x proximity;margin-inline:calc(-1*max(16px,4vw));padding:0 max(16px,4vw) 6px}
+ .tb{flex:none;scroll-snap-align:start;background:var(--soft);padding-right:16px}
+ .pts{grid-template-columns:minmax(0,1fr)}
+ .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bento{grid-template-columns:minmax(0,1fr)}.bx1,.bx2,.bx3,.bx4,.bx5{grid-column:auto}
+ .bc{min-height:0}
+ .ft{grid-template-columns:minmax(0,1fr)}
+ .nch{grid-template-columns:minmax(0,1fr)}
+ .nstage{max-width:620px;width:100%;margin:0 auto}
+}
+@media (max-width:700px){
+ .nstage{aspect-ratio:.62;font-size:14px}
+ .ncd.s1{left:5%;top:3%;width:80%}.ncd.s2{right:4%;top:53%;width:70%}.ncd.s3{left:5%;right:auto;bottom:3%;width:76%}.ncd.s4{display:none}
+ .nb{min-height:58px;padding:8px 10px;font-size:16px}
+ .ill{aspect-ratio:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+ .ill svg.ln3{display:none}
+ .sb,.sb.e{position:static;width:auto}
+ .sb.e{grid-column:1/-1}
+}
+@media (max-width:700px){
+ .win{grid-template-columns:minmax(0,1fr)}
+ .chat{grid-template-columns:minmax(0,1fr)}.cl{border-right:0;border-bottom:1px solid var(--line);max-height:236px;overflow:auto}
+ .pk,.pr,.fin2{grid-template-columns:minmax(0,1fr)}
+ .kass{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kass .kas:last-child{grid-column:1/-1}
+ .cc-k{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .chain{grid-template-columns:repeat(2,minmax(0,1fr))}.chain div::after{display:none}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis div:first-child{grid-column:1/-1}
+ .mega .mg-grid,.mega.mob .mg-grid,.mg-foot{grid-template-columns:minmax(0,1fr)}
+ .facts{grid-template-columns:minmax(0,1fr)}
+ .tboard{grid-template-columns:minmax(0,1fr)}.tboard>div{min-height:0}
+ .phn{height:620px}
+ .fl{font-size:12px}
+
+ .jr .tcol,.jr .jcol{height:360px}
+}
+@media (max-width:700px){#kb-f{display:flex;width:100%}#kb-f button{flex:1 1 0;padding-left:6px;padding-right:6px;white-space:nowrap;font-size:13.5px}.bkw .ph-wrap{order:-1}.bk-side{margin-top:6px}.bfr{grid-template-columns:auto minmax(0,1fr);gap:4px 12px}.bfr .tm{white-space:nowrap;padding:6px 8px;grid-row:span 2;align-self:start}.bfr .tg{flex-direction:row;justify-content:flex-start}}
+@media (max-width:420px){.fl.f4,.fl.f2{display:none}.logo small{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.chart .draw,.pay-l .lnp{stroke-dashoffset:0}.m3 div,.rul span{opacity:1}.r.pop{opacity:1}.mrg .res{opacity:1}.ring2 .p{stroke-dashoffset:.3}}
+</style>
+</head>
+<body>
+<header class="hd" id="hd">
+ <div class="hd-in">
+  <a class="logo" href="#top" data-go="top" aria-label="эпилания, в начало"><span class="mark"><i data-i="flower-2"></i></span><span><b translate="no">эпилания</b><small>CRM для индустрии красоты</small></span></a>
+  <nav class="nav" aria-label="Разделы страницы">
+   <div class="nv"><button class="nv-b" data-open="m-cap" aria-expanded="false" aria-controls="m-cap">Возможности<i data-i="chevron-down"></i></button></div>
+   <div class="nv"><button class="nv-b" data-open="m-role" aria-expanded="false" aria-controls="m-role">Для кого<i data-i="chevron-down"></i></button></div>
+   <a class="nv-b" href="#connections" data-go="connections">Подключения</a>
+  </nav>
+  <button class="btn act sm" data-go="sec:booking">Попробовать запись</button>
+  <button class="burger" id="burger" data-open="m-mob" aria-expanded="false" aria-controls="m-mob" aria-label="Меню"><i data-i="menu"></i></button>
+ </div>
+ <div class="mega" id="m-cap" hidden>
+  <div class="mg-grid" id="g-cap">
+   <button class="mg-i" data-go="sec:overview"><span class="ico"><i data-i="layout-dashboard"></i></span>Обзор сети</button>
+   <button class="mg-i" data-go="sec:chats"><span class="ico"><i data-i="message-circle"></i></span>Переписка и звонки</button>
+   <button class="mg-i" data-go="sec:channels"><span class="ico"><i data-i="trending-up"></i></span>Каналы рекламы</button>
+   <button class="mg-i" data-go="sec:journal"><span class="ico"><i data-i="calendar-days"></i></span>Журнал записи</button>
+   <button class="mg-i" data-go="sec:tasks"><span class="ico"><i data-i="list-todo"></i></span>Задачи и подсказки</button>
+   <button class="mg-i" data-go="sec:booking"><span class="ico"><i data-i="globe"></i></span>Онлайн-запись</button>
+   <button class="mg-i" data-go="sec:visit"><span class="ico"><i data-i="credit-card"></i></span>Запись и оплата</button>
+   <button class="mg-i" data-go="sec:packages"><span class="ico"><i data-i="ticket"></i></span>Абонементы и сертификаты</button>
+   <button class="mg-i" data-go="sec:staff"><span class="ico"><i data-i="building-2"></i></span>Сотрудники и смены</button>
+   <button class="mg-i" data-go="sec:deals"><span class="ico"><i data-i="target"></i></span>Сделки и воронки</button>
+   <button class="mg-i" data-go="sec:finance"><span class="ico"><i data-i="wallet"></i></span>Финансы и долги</button>
+   <button class="mg-i" data-go="auto"><span class="ico"><i data-i="copy-check"></i></span>Склейка дублей</button>
+   <button class="mg-i" data-go="sec:clients"><span class="ico"><i data-i="contact-round"></i></span>Клиенты</button>
+   <button class="mg-i" data-go="sec:payroll"><span class="ico"><i data-i="calculator"></i></span>Расчёт зарплат</button>
+   <button class="mg-i" data-go="roles"><span class="ico"><i data-i="settings-2"></i></span>Роли и права</button>
+  </div>
+  <div class="mg-foot">
+   <button class="mg-i" data-go="roles"><span class="ico"><i data-i="smartphone"></i></span><span>С телефона<small>Весь интерфейс работает в браузере телефона</small></span></button>
+   <button class="mg-i" data-go="role:master"><span class="ico"><i data-i="moon"></i></span><span>Тёмная тема<small>Включается одной кнопкой в шапке CRM</small></span></button>
+  </div>
+ </div>
+ <div class="mega nar" id="m-role" hidden>
+  <div class="mg-grid" id="g-role">
+   <button class="mg-i" data-go="niche:salon"><span class="ico"><i data-i="star"></i></span><span>Салоны красоты<small>Много услуг в одной записи, сертификаты</small></span></button>
+   <button class="mg-i" data-go="niche:nails"><span class="ico"><i data-i="calendar-days"></i></span><span>Маникюр и педикюр<small>Повтор записи, потеряшки</small></span></button>
+   <button class="mg-i" data-go="niche:cosmo"><span class="ico"><i data-i="flower-2"></i></span><span>Косметология<small>Курсы, расходники у каждой услуги</small></span></button>
+   <button class="mg-i" data-go="niche:brows"><span class="ico"><i data-i="globe"></i></span><span>Брови и ресницы<small>Онлайн-запись из соцсетей</small></span></button>
+   <button class="mg-i" data-go="niche:spa"><span class="ico"><i data-i="ticket"></i></span><span>Массаж и SPA<small>Абонементы с заморозкой</small></span></button>
+   <button class="mg-i" data-go="niche:barber"><span class="ico"><i data-i="calculator"></i></span><span>Барбершопы<small>Журнал по мастерам, зарплата процентом</small></span></button>
+   <button class="mg-i" data-go="niche:laser"><span class="ico"><i data-i="sparkles"></i></span><span>Лазерная эпиляция<small>Курсы процедур, аппараты, рассрочка</small></span></button>
+   <button class="mg-i" data-go="niche:net"><span class="ico"><i data-i="building-2"></i></span><span>Сети и филиалы<small>Одна база на все филиалы</small></span></button>
+  </div>
+ </div>
+ <div class="mega mob" id="m-mob" hidden></div>
+</header>
+
+<main>
+<section class="hero band" id="top">
+ <div class="wrap hero-in">
+  <div>
+   <h1>CRM для салонов красоты и сетей студий</h1>
+   <p class="lead">Журнал записи, онлайн-запись, клиенты, сделки, переписка, абонементы, финансы и зарплата мастеров в одном окне. Для одного салона и для сети филиалов с общей базой клиентов.</p>
+   <div class="row"><button class="btn act" data-go="sec:overview">Что умеет CRM</button><button class="btn soft" data-go="sec:booking">Попробовать онлайн-запись</button></div>
+   <ul class="brs" aria-label="Форматы">
+    <li><button data-go="niche:salon"><i data-i="flower-2"></i>Салоны красоты</button></li><li><button data-go="niche:nails"><i data-i="flower-2"></i>Маникюр</button></li><li><button data-go="niche:cosmo"><i data-i="flower-2"></i>Косметология</button></li><li><button data-go="niche:spa"><i data-i="flower-2"></i>Массаж и SPA</button></li><li><button data-go="niche:barber"><i data-i="flower-2"></i>Барбершопы</button></li>
+   </ul>
+  </div>
+  <div class="stage" aria-hidden="true">
+   <div class="ring r3"></div><div class="ring r2"></div><div class="ring r1"></div>
+   <div class="laptop">
+    <div class="lp-scr"><div class="lp-app">
+     <div class="lp-side"><span class="mk"><i data-i="flower-2"></i></span><span class="si"><i data-i="layout-dashboard"></i></span><span class="si on"><i data-i="calendar-days"></i></span><span class="si"><i data-i="target"></i></span><span class="si"><i data-i="contact-round"></i></span><span class="si"><i data-i="message-circle"></i></span><span class="si"><i data-i="wallet"></i></span><span class="si"><i data-i="calculator"></i></span><span class="si"><i data-i="trending-up"></i></span></div>
+     <div class="lp-main">
+      <div class="lp-top"><b>Журнал</b><span class="pill">Центральный<i data-i="chevron-down"></i></span><span class="pill">вт, 15 декабря<i data-i="chevron-down"></i></span><span class="pill bl"><i data-i="plus"></i>Новая запись</span></div>
+      <div class="jg">
+       <div class="hcell">Время</div><div class="hcell">Ирина<small>09:00–20:00</small></div><div class="hcell">Дарья<small>10:00–21:00</small></div><div class="hcell">Полина<small>12:00–20:00</small></div>
+       <div class="tcol"><span style="top:4%">10:00</span><span style="top:29%">11:00</span><span style="top:54%">12:00</span><span style="top:79%">13:00</span></div>
+       <div class="jcol">
+        <div class="r" style="top:2%;height:22%"><span class="tm">10:00–11:00</span><b>Анна В.</b><span class="sv">Окрашивание</span></div>
+        <div class="r w" style="top:27%;height:11%"><span class="tm">11:00–11:30</span><b>Ольга С.</b></div>
+        <div class="r" style="top:52%;height:22%"><span class="tm">12:00–13:00</span><b>Марина К.<span class="nw">новичок</span></b><span class="sv">Маникюр и педикюр</span></div>
+       </div>
+       <div class="jcol"><div class="nowl" aria-hidden="true"></div>
+        <div class="r" style="top:14%;height:22%"><span class="tm">10:30–11:30</span><b>Екатерина Л.</b><span class="sv">Массаж лица</span></div>
+        <div class="r w" style="top:46%;height:16%"><span class="tm">12:00–12:45</span><b>Алина Р.</b><span class="sv">Педикюр</span></div>
+        <div class="r" style="top:71%;height:22%"><span class="tm">13:00–14:00</span><b>Юлия Т.</b><span class="sv">Стрижка</span></div>
+       </div>
+       <div class="jcol"><div class="off" style="height:50%"></div>
+        <div class="r w" style="top:52%;height:16%"><span class="tm">12:00–12:45</span><b>Дарья М.</b><span class="sv">Чистка лица</span></div>
+        <div class="r" style="top:71%;height:11%"><span class="tm">13:00–13:30</span><b>Ксения Б.<span class="nw">новичок</span></b></div>
+       </div>
+      </div>
+     </div>
+    </div></div>
+    <div class="lp-base"></div>
+   </div>
+   <div class="phone"><div class="ph-s">
+    <div class="notch"></div>
+    <b class="tt">Запись онлайн</b>
+    <div class="opt"><span>Центральный</span><span>›</span></div>
+    <div class="opt"><span>Ирина</span><span>›</span></div>
+    <div class="opt"><span>Маникюр, педикюр</span><span>›</span></div>
+    <div class="ph-days"><span>пн<br>14</span><span class="on">вт<br>15</span><span>ср<br>16</span><span>чт<br>17</span><span>пт<br>18</span></div>
+    <div class="slots"><span class="x">10:00</span><span>11:30</span><span>12:00</span><span class="x">13:15</span><span class="h">14:00</span><span>15:30</span><span>16:00</span><span>17:45</span><span class="x">18:30</span></div>
+    <div class="go">Записаться</div>
+   </div></div>
+  </div>
+ </div>
+ <div class="wrap teasers">
+  <div class="tz"><div class="mini m1" aria-hidden="true"><span>Филиал</span><i data-i="chevron-right"></i><span>Мастер</span><i data-i="chevron-right"></i><span>Время</span></div><h3>Онлайн-запись</h3><p>Клиент сам выбирает филиал, мастера, услуги и время</p></div>
+  <div class="tz"><div class="mini m2" aria-hidden="true"><div><span><i style="background:#8a99a6"></i> Новая заявка</span></div><div><span><i style="background:#7c5cc4"></i> Записан</span></div><span class="cd"><b>Ольга С.</b>Маникюр · Сайт</span></div><h3>Сделки и воронки</h3><p>Свои этапы, а запись сама двигает сделку</p></div>
+  <div class="tz"><div class="mini m3" aria-hidden="true"><div><i style="background:var(--c1)">АВ</i>Можно на четверг?<em>2</em></div><div><i style="background:var(--c5)">КД</i>Сколько стоит педикюр?<em>1</em></div><div><i style="background:var(--c2)">ЯО</i>Есть окно вечером?<em>1</em></div></div><h3>Переписка</h3><p>Мессенджеры и соцсети в одном окне</p></div>
+ </div>
+</section>
+
+<section class="band" id="sections" style="padding-top:clamp(24px,3vw,48px)">
+ <div class="wrap">
+  <div class="sc" id="scb">
+   <div class="sc-side"><h2>Что умеет CRM</h2>
+   <div class="sc-list" role="tablist" aria-label="Разделы CRM">
+    <button class="tb" role="tab" data-t="overview" id="t-overview" aria-controls="p-overview"><span class="ico"><i data-i="layout-dashboard"></i></span>Обзор сети</button>
+    <button class="tb" role="tab" data-t="journal" id="t-journal" aria-controls="p-journal"><span class="ico"><i data-i="calendar-days"></i></span>Журнал</button>
+    <button class="tb" role="tab" data-t="booking" id="t-booking" aria-controls="p-booking"><span class="ico"><i data-i="globe"></i></span>Онлайн-запись</button>
+    <button class="tb" role="tab" data-t="visit" id="t-visit" aria-controls="p-visit"><span class="ico"><i data-i="credit-card"></i></span>Запись и оплата</button>
+    <button class="tb" role="tab" data-t="clients" id="t-clients" aria-controls="p-clients"><span class="ico"><i data-i="contact-round"></i></span>Клиенты</button>
+    <button class="tb" role="tab" data-t="deals" id="t-deals" aria-controls="p-deals"><span class="ico"><i data-i="target"></i></span>Сделки</button>
+    <button class="tb" role="tab" data-t="chats" id="t-chats" aria-controls="p-chats"><span class="ico"><i data-i="message-circle"></i></span>Переписка и звонки</button>
+    <button class="tb" role="tab" data-t="tasks" id="t-tasks" aria-controls="p-tasks"><span class="ico"><i data-i="list-todo"></i></span>Задачи</button>
+    <button class="tb" role="tab" data-t="packages" id="t-packages" aria-controls="p-packages"><span class="ico"><i data-i="ticket"></i></span>Абонементы</button>
+    <button class="tb" role="tab" data-t="finance" id="t-finance" aria-controls="p-finance"><span class="ico"><i data-i="wallet"></i></span>Финансы</button>
+    <button class="tb" role="tab" data-t="payroll" id="t-payroll" aria-controls="p-payroll"><span class="ico"><i data-i="calculator"></i></span>Зарплата</button>
+    <button class="tb" role="tab" data-t="channels" id="t-channels" aria-controls="p-channels"><span class="ico"><i data-i="trending-up"></i></span>Каналы</button>
+    <button class="tb" role="tab" data-t="staff" id="t-staff" aria-controls="p-staff"><span class="ico"><i data-i="building-2"></i></span>Сотрудники</button>
+   </div></div>
+   <div>
+    <div class="pn" role="tabpanel" id="p-overview" aria-labelledby="t-overview">
+     <ul class="pts"><li><i data-i="check"></i>Выручка, оказанные визиты, средний чек, новые клиенты и неявки по всей сети</li><li><i data-i="check"></i>Динамика по каждому филиалу на одном графике</li><li><i data-i="check"></i>Итоги по филиалам и мастерам за любой период</li><li><i data-i="check"></i>Сегодня, неделя, месяц, год или свой период</li></ul>
+     <div class="wg">
+      <div class="wg-top"><b>Вся сеть</b><div class="dd rt" id="dd-period"><button class="dd-b" aria-haspopup="listbox" aria-expanded="false"><span>Этот месяц</span><i data-i="chevron-down"></i></button><ul class="dd-l" role="listbox" hidden><li role="option" data-v="w">Последние 7 дней</li><li role="option" data-v="m" aria-selected="true">Этот месяц</li><li role="option" data-v="pm">Прошлый месяц</li><li role="option" data-v="y">Последние 12 месяцев</li></ul></div></div>
+      <div class="kpis"><div><small>Выручка</small><b id="k-rev">0 ₽</b></div><div><small>Оказано визитов</small><b id="k-vis">0</b></div><div><small>Средний чек</small><b id="k-chk">0 ₽</b></div><div><small>Новые клиенты</small><b id="k-new">0</b></div><div><small>Неявки</small><b id="k-no">0</b></div></div>
+      <svg class="chart" id="ov-chart" role="img" aria-label="Выручка по филиалам"></svg>
+     </div>
+    </div>
+
+    <div class="pn" role="tabpanel" id="p-journal" aria-labelledby="t-journal" hidden>
+     <ul class="pts"><li><i data-i="check"></i>«Вся сеть» и каждый филиал: день сеткой «время × мастера», неделя по дням</li><li><i data-i="check"></i>Шаг 15 минут, время вне смены серое, цвет по статусу, метка «новичок»</li><li><i data-i="check"></i>Календарь месяца: день открывается со свободными окнами мастеров</li><li><i data-i="check"></i>Сумма за день и период, поиск по клиенту, телефону и услуге</li></ul>
+     <div class="wg">
+      <div class="wg-top"><b>Журнал</b><div class="dd rt" id="dd-branch"><button class="dd-b" aria-haspopup="listbox" aria-expanded="false"><span>Центральный</span><i data-i="chevron-down"></i></button><ul class="dd-l" role="listbox" hidden><li role="option" data-v="all">Вся сеть</li><li role="option" data-v="Центральный" aria-selected="true">Центральный</li><li role="option" data-v="Северный">Северный</li><li role="option" data-v="Южный">Южный</li><li role="option" data-v="Западный">Западный</li></ul></div></div>
+      <div class="days" id="j-days" role="group" aria-label="День"></div>
+      <div class="jsum" id="j-sum"></div>
+      <div class="jr" id="j-grid"></div>
+     </div>
+    </div>
+
+    <div class="pn" role="tabpanel" id="p-booking" aria-labelledby="t-booking" hidden>
+     <ul class="pts"><li><i data-i="check"></i>Виджет для сайта и соцсетей: клиент сам выбирает филиал, мастера, услуги и время</li><li><i data-i="check"></i>Свободные окна берутся из журнала и смен мастеров, запись сразу попадает в журнал</li><li><i data-i="check"></i>Своя ссылка для каждого канала, источник записи виден в сделке и в «Каналах»</li><li><i data-i="check"></i>Правила отмены, переноса и подтверждения задаются в настройках</li></ul>
+     <div class="wg bkw">
+      <div class="bk-side"><div class="lnk"><span class="muted">Ссылка для</span><div class="dd" id="dd-src"><button class="dd-b" aria-haspopup="listbox" aria-expanded="false"><span>Сайт</span><i data-i="chevron-down"></i></button><ul class="dd-l" role="listbox" hidden><li role="option" data-v="Сайт" aria-selected="true">Сайт</li><li role="option" data-v="ВКонтакте">ВКонтакте</li><li role="option" data-v="Telegram">Telegram</li><li role="option" data-v="Instagram">Instagram</li><li role="option" data-v="Яндекс карты">Яндекс карты</li><li role="option" data-v="2ГИС">2ГИС</li></ul></div></div><div class="bk-feed"><b>Журнал</b><div id="bk-feed" aria-live="polite"></div></div></div>
+      <div class="ph-wrap"><div class="phn"><div class="phn-s">
+   <div class="notch"></div>
+   <div class="bk-h"><button id="bk-back" aria-label="Назад"><i data-i="chevron-left"></i></button><span><b id="bk-t">Филиал</b><small id="bk-s">Онлайн-запись</small></span><span class="bk-dots" id="bk-dots"></span></div>
+   <div class="bk-b" id="bk-body"></div>
+   <div class="bk-f"><button class="btn act" id="bk-next">Далее</button></div>
+  </div></div></div>
+     </div>
+    </div>
+
+    <div class="pn" role="tabpanel" id="p-visit" aria-labelledby="t-visit" hidden>
+     <ul class="pts"><li><i data-i="check"></i>Новая запись по шагам: клиент, услуги, время, оплата</li><li><i data-i="check"></i>Несколько услуг и товаров, скидки, повтор записи</li><li><i data-i="check"></i>Оплата наличными, картой, абонементом, сертификатом и бонусами</li><li><i data-i="check"></i>Продажа абонемента, сертификата и товара прямо в записи, статусы кнопками и история изменений</li></ul>
+     <div class="wg">
+      <div class="wg-top"><b>Новая запись</b><span class="muted">Центральный · вт, 15 декабря, 12:30 · Ирина</span></div>
+      <div class="win">
+       <ol class="stp"><li class="dn"><i data-i="check"></i>Клиент</li><li class="dn"><i data-i="check"></i>Услуги</li><li class="dn"><i data-i="check"></i>Время</li><li class="on"><span class="n">4</span>Оплата</li></ol>
+       <div class="tiles" role="radiogroup" aria-label="Способ оплаты" id="v-tiles">
+        <button class="tile" role="radio" aria-checked="false" data-m="cash"><i data-i="wallet"></i><b>Наличные</b><small>касса филиала</small></button>
+        <button class="tile" role="radio" aria-checked="true" data-m="card"><i data-i="credit-card"></i><b>Карта</b><small>терминал</small></button>
+        <button class="tile" role="radio" aria-checked="false" data-m="pkg"><i data-i="ticket"></i><b>Абонемент</b><small>Массаж спины · осталось 4</small></button>
+        <button class="tile" role="radio" aria-checked="false" data-m="cert"><i data-i="gift"></i><b>Сертификат</b><small>остаток 2 000 ₽</small></button>
+        <button class="tile" role="radio" aria-checked="false" data-m="bonus"><i data-i="star"></i><b>Бонусы</b><small>на счёте 1 250 ₽</small></button>
+        <button class="tile" role="radio" aria-checked="false" data-m="sell"><i data-i="plus"></i><b>Продать абонемент</b><small>Массаж лица · 6 процедур</small></button>
+       </div>
+       <div class="chk" id="v-chk"></div>
+      </div>
+     </div>
+    </div>
+
+    <div class="pn" role="tabpanel" id="p-clients" aria-labelledby="t-clients" hidden>
+     <ul class="pts"><li><i data-i="check"></i>Одна карточка на всю сеть с цифрами по сети</li><li><i data-i="check"></i>История посещений с оплатами, абонементы, покупки, платежи, переписка и звонки, задачи, файлы</li><li><i data-i="check"></i>Сегменты: новые, повторные, потерянные, заканчивается абонемент, с долгом</li><li><i data-i="check"></i>Счёт клиента, бонусы, второй телефон и звонок прямо из карточки</li></ul>
+     <div class="wg">
+      <div class="segs" id="c-segs" role="group" aria-label="Сегмент"></div>
+      <div id="c-card" style="display:flex;flex-direction:column;gap:14px"></div>
+     </div>
+    </div>
+
+    <div class="pn" role="tabpanel" id="p-deals" aria-labelledby="t-deals" hidden>
+     <ul class="pts"><li><i data-i="check"></i>Свои воронки и этапы: названия, цвета, причины отказа и правила задаются в настройках</li><li><i data-i="check"></i>Карточку перетаскивают на другой этап или нажимают и выбирают этап</li><li><i data-i="check"></i>Запись двигает сделку сама: время, услуга и ответственный заполняются</li><li><i data-i="check"></i>В карточке сделки история, записи, абонементы, сообщения, примечания и задачи</li></ul>
+     <div class="wg">
+      <div class="kb-top"><b id="kb-title"></b><div class="seg" id="kb-f"><button aria-pressed="true" data-v="base">Новые клиенты</button><button aria-pressed="false" data-v="first">Повторные визиты</button></div></div>
+      <div class="board" id="board"></div>
+     </div>
+    </div>
+
+    <div class="pn" role="tabpanel" id="p-chats" aria-labelledby="t-chats" hidden>
+     <ul class="pts"><li><i data-i="check"></i>Мессенджеры и соцсети в одном окне, ответ прямо из CRM</li><li><i data-i="check"></i>Папки «Не отвечены», «Новые обращения» и свои, счётчик непрочитанных</li><li><i data-i="check"></i>Шаблоны, смайлики, правка своего сообщения, чат привязан к карточке клиента</li><li><i data-i="check"></i>Звонки: журнал, запись разговора, звонок из карточки клиента и сделки</li></ul>
+     <div class="wg" style="padding:0;overflow:hidden">
+      <div class="chat">
+       <div class="cl"><div class="fold" id="ch-fold"></div><div id="ch-list"></div></div>
+       <div class="th"><div class="th-h" id="ch-h"></div><div class="msgs" id="ch-msgs"></div><div class="tpl" id="ch-tpl"></div><div class="inp"><div>Сообщение…</div><button aria-label="Отправить" tabindex="-1"><i data-i="send"></i></button></div></div>
+      </div>
+     </div>
+    </div>
+
+    <div class="pn" role="tabpanel" id="p-tasks" aria-labelledby="t-tasks" hidden>
+     <ul class="pts"><li><i data-i="check"></i>Задачи доской и списком, у каждой своя страница</li><li><i data-i="check"></i>Подсказки: потеряшки, заканчивается абонемент, должники, не подтвердили</li><li><i data-i="check"></i>Отметка «Контроль» у важных задач</li><li><i data-i="check"></i>Правила воронки сами ставят задачи и назначают ответственного</li></ul>
+     <div class="wg">
+      <div class="wg-top"><b>Задачи</b><div class="seg" id="t-view"><button aria-pressed="true" data-v="list">Список</button><button aria-pressed="false" data-v="board">Доска</button></div></div>
+      <div class="hints" id="t-hints"></div>
+      <div id="t-body"></div>
+     </div>
+    </div>
+
+    <div class="pn" role="tabpanel" id="p-packages" aria-labelledby="t-packages" hidden>
+     <ul class="pts"><li><i data-i="check"></i>Остаток процедур и срок у каждого абонемента, долг по каждому</li><li><i data-i="check"></i>Рассрочка с графиком платежей</li><li><i data-i="check"></i>Заморозка сдвигает срок на дни заморозки, просроченный продлевают с причиной</li><li><i data-i="check"></i>Архив израсходованных, сертификаты и отчёт по остаткам</li></ul>
+     <div class="wg">
+      <div class="pk">
+       <div class="pkc" id="pk-card"></div>
+       <div class="pks">
+        <div class="box"><h4>Рассрочка</h4><div class="lst pay3"><div class="it"><i data-i="check" class="ok-i"></i><span>15 ноября<small style="display:block">первый взнос</small></span><span class="rt">6 000 ₽</span></div><div class="it"><i data-i="clock-3" class="wait-i"></i><span>15 декабря<small style="display:block">сегодня</small></span><span class="rt">6 000 ₽</span></div><div class="it"><i data-i="clock-3"></i><span>15 января<small style="display:block">по графику</small></span><span class="rt">6 000 ₽</span></div></div></div>
+        <div class="box"><h4>Сертификат на 5 000 ₽</h4><div class="lst"><div class="it"><span>Остаток<small style="display:block">действует до 31 марта</small></span><span class="rt"><b>2 000 ₽</b></span></div></div></div>
+       </div>
+      </div>
+     </div>
+    </div>
+
+    <div class="pn" role="tabpanel" id="p-finance" aria-labelledby="t-finance" hidden>
+     <ul class="pts"><li><i data-i="check"></i>Платежи, кассы, расходы и перемещения между кассами</li><li><i data-i="check"></i>Долги с разрезами по филиалам и источникам</li><li><i data-i="check"></i>Расход на рекламу со статьёй и источником сразу попадает в «Каналы»</li><li><i data-i="check"></i>Рассрочка и долг по каждому абонементу</li></ul>
+     <div class="wg">
+      <div class="wg-top"><b>Кассы</b><div class="dd rt" id="dd-fin"><button class="dd-b" aria-haspopup="listbox" aria-expanded="false"><span>Вся сеть</span><i data-i="chevron-down"></i></button><ul class="dd-l" role="listbox" hidden><li role="option" data-v="0" aria-selected="true">Вся сеть</li><li role="option" data-v="1">Центральный</li><li role="option" data-v="2">Северный</li><li role="option" data-v="3">Южный</li><li role="option" data-v="4">Западный</li></ul></div></div>
+      <div class="kass" id="f-kass"></div>
+      <div class="fin2">
+       <div class="box"><h4>Платежи сегодня</h4><div class="lst feed" id="f-feed"></div></div>
+       <div class="box"><h4>Долги по филиалам</h4><div class="lst" id="f-debt"></div></div>
+      </div>
+     </div>
+    </div>
+
+    <div class="pn" role="tabpanel" id="p-payroll" aria-labelledby="t-payroll" hidden>
+     <ul class="pts"><li><i data-i="check"></i>Схемы мотивации с экрана: процент, особые ставки, оклад по табелю, товары</li><li><i data-i="check"></i>Процент с продажи абонементов, план на месяц и премия за план</li><li><i data-i="check"></i>Смены, премии и удержания, выплаты</li><li><i data-i="check"></i>Мастер видит у себя «Зарплата»: текущий месяц одной суммой, расчёт пересчитывается сам</li></ul>
+     <div class="wg">
+      <div class="wg-top"><b>Ирина · мастер, Центральный</b><div class="seg" id="pr-m"><button aria-pressed="false" data-v="nov">Ноябрь</button><button aria-pressed="true" data-v="dec">Декабрь</button></div></div>
+      <div class="pr">
+       <div class="prc"><div class="prs"><b id="pr-sum">0 ₽</b><span class="tag rs" id="pr-tag"></span></div><svg class="chart" id="pr-chart" role="img" aria-label="Начислено за месяц и план"></svg></div>
+       <div class="box"><h4>Схема мотивации</h4><div class="lst" id="pr-list"></div></div>
+      </div>
+     </div>
+    </div>
+
+    <div class="pn" role="tabpanel" id="p-channels" aria-labelledby="t-channels" hidden>
+     <ul class="pts"><li><i data-i="check"></i>Цепочка по каждому источнику: расход, лиды, дошли, конверсия, выручка, прибыль, стоимость лида, ROI</li><li><i data-i="check"></i>Итоги по сети и по филиалам за период</li><li><i data-i="check"></i>Все источники в списке, даже с нулём</li></ul>
+     <div class="wg">
+      <div class="chain"><div><small>Расход</small><b>48 000 ₽</b></div><div><small>Лиды</small><b>214</b><em>стоимость 224 ₽</em></div><div><small>Дошли</small><b>81</b><em>конверсия 38%</em></div><div><small>Выручка</small><b>486 300 ₽</b></div><div class="pk2"><small>ROI</small><b>913%</b></div></div>
+      <div class="scroll"><table class="srcs"><thead><tr><th>Источник</th><th>Лиды</th><th>Дошли</th><th>Выручка</th><th>Неделями</th></tr></thead><tbody id="ch-src"></tbody></table></div>
+     </div>
+    </div>
+
+    <div class="pn" role="tabpanel" id="p-staff" aria-labelledby="t-staff" hidden>
+     <ul class="pts"><li><i data-i="check"></i>Карточка: должность, филиалы, специализация, контакты, статус</li><li><i data-i="check"></i>Визиты, расписание, услуги, начисления, смены, премии, выплаты</li><li><i data-i="check"></i>Общее расписание филиала на неделю</li><li><i data-i="check"></i>Вход в CRM по логину и паролю, роль и личные права</li></ul>
+     <div class="wg">
+      <div class="emp"><span class="av">ИР</span><div><b>Ирина</b><span class="muted">Мастер маникюра · Центральный, Южный</span></div></div>
+      <div class="rows"><span>Визиты</span><span class="on">Расписание</span><span>Услуги</span><span>Начисления</span><span>Смены</span><span>Премии</span><span>Выплаты</span></div>
+      <div class="scroll"><div class="sched" id="st-grid"></div></div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="niches" style="padding-top:0">
+ <div class="wrap">
+  <div class="sec-h"><h2>Для любого формата красоты</h2><p class="lead">Услуги, длительность, цены, мастера, абонементы и сертификаты настраиваются под ваш салон с экрана.</p></div>
+  <div class="nch">
+   <div>
+    <div class="nl" role="tablist" aria-label="Формат салона" id="n-list">
+     <button class="nb" role="tab" data-n="salon">Салоны красоты</button><button class="nb" role="tab" data-n="nails">Маникюр и педикюр</button>
+     <button class="nb" role="tab" data-n="cosmo">Косметология</button><button class="nb" role="tab" data-n="brows">Брови и ресницы</button>
+     <button class="nb" role="tab" data-n="spa">Массаж и SPA</button><button class="nb" role="tab" data-n="barber">Барбершопы</button>
+     <button class="nb" role="tab" data-n="laser">Лазерная эпиляция</button><button class="nb" role="tab" data-n="net">Сети и филиалы</button>
+    </div>
+    <ul class="pts nf" id="n-feat"></ul>
+   </div>
+   <div class="nstage" id="n-stage" aria-live="polite"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="auto" style="background:var(--soft)">
+ <div class="wrap">
+  <div class="sec-h"><h2>Что CRM делает сама</h2><p class="lead">Рутину, на которую раньше уходил день администратора, CRM делает по расписанию и по событиям.</p></div>
+  <div class="bento">
+   <div class="bc bx1">
+    <h3>Правила воронки</h3><p>Ставят задачи «Связаться» и «Записать», назначают ответственного, заполняют поля, создают повторные сделки и привязывают их к клиенту.</p>
+    <div class="bv" aria-hidden="true"><span class="evt"><i style="background:#2e8b57"></i>Сделка на этапе «Пришёл»</span><div class="rul"><span><i data-i="list-todo"></i>Задача «Связаться»</span><span><i data-i="users"></i>Ответственный назначен</span><span><i data-i="target"></i>Повторная сделка</span><span><i data-i="contact-round"></i>Привязана к клиенту</span></div></div>
+   </div>
+   <div class="bc bx2">
+    <h3>Заявки сами попадают в воронку</h3><p>Формы сайта, звонки с новых номеров и сообщения из соцсетей создают сделку. Запись двигает её дальше и заполняет время, услугу и ответственного.</p>
+    <div class="bv" aria-hidden="true"><div class="flow"><div class="src3"><span><i data-i="globe"></i>Форма сайта</span><span><i data-i="phone"></i>Новый номер</span><span><i data-i="message-circle"></i>Соцсети</span></div><i data-i="arrow-right"></i><div class="dcard"><div class="stg"><span><i style="background:#8a99a6"></i>Новая заявка</span><span><i style="background:#7c5cc4"></i>Записан</span></div><small>Время <b>чт, 17 дек, 18:00</b></small><small>Услуга <b>Чистка лица</b></small><small>Ответственный <b>Администратор</b></small></div></div></div>
+   </div>
+   <div class="bc bx3">
+    <h3>Дубли склеиваются раз в час</h3><p>По телефону и имени или только по телефону. Все объединения видны в журнале.</p>
+    <div class="bv mrg" aria-hidden="true"><div class="c a"><b>Анна Волкова</b>+7 900 000-00-01<br>Сайт</div><div class="c b"><b>Анна</b>+7 900 000-00-01<br>Telegram</div><span class="tag gr res">Склеено по телефону и имени</span></div>
+   </div>
+   <div class="bc bx4">
+    <h3>Зарплата считается сама</h3><p>Схемы мотивации задаются в настройках: процент, особые ставки, оклад, премия за план. Расчёт месяца обновляется сам, мастер видит свою сумму.</p>
+    <div class="bv pay-l" aria-hidden="true"><svg viewBox="0 0 200 100" preserveAspectRatio="none"><path class="pl" d="M5 92 L195 12"/><path class="lnp" pathLength="1" d="M5 92 C30 88 40 80 60 74 S95 62 110 52 S150 30 170 24"/></svg></div>
+   </div>
+   <div class="bc bx5">
+    <h3>«Ответить клиенту»</h3><p>Клиент написал, а сделка ещё не разобрана: ответственному сразу задача на 30 минут.</p>
+    <div class="bv rep" aria-hidden="true"><div class="ring2"><svg viewBox="0 0 40 40"><circle class="t" cx="20" cy="20" r="16"/><circle class="p" cx="20" cy="20" r="16" pathLength="1"/></svg><b>30<br>мин</b></div><div><div class="bb">Здравствуйте, можно записаться на субботу?</div><div class="taskc"><i data-i="list-todo"></i>Ответить клиенту</div></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="roles">
+ <div class="wrap rl-in">
+  <div>
+   <h2>Каждый видит своё</h2>
+   <p class="lead" style="margin-top:18px">Роли и личные права сотрудника. Настройки салона меняет только собственник, мастер видит свою зарплату.</p>
+   <div class="rls" id="rl-list">
+    <button class="rlb" data-r="owner" aria-pressed="true"><span class="ico"><i data-i="star"></i></span><span><b>Собственник</b><small>Вся сеть, «Расчёт зарплат», настройки салона</small></span></button>
+    <button class="rlb" data-r="manager" aria-pressed="false"><span class="ico"><i data-i="shield-check"></i></span><span><b>Управляющая</b><small>Абонементы, сотрудники, финансы</small></span></button>
+    <button class="rlb" data-r="admin" aria-pressed="false"><span class="ico"><i data-i="calendar-days"></i></span><span><b>Администратор</b><small>Журнал, запись, оплата, чаты</small></span></button>
+    <button class="rlb" data-r="call" aria-pressed="false"><span class="ico"><i data-i="phone"></i></span><span><b>Колл-центр</b><small>Заявки, сделки, переписка</small></span></button>
+    <button class="rlb" data-r="master" aria-pressed="false"><span class="ico"><i data-i="flower-2"></i></span><span><b>Мастер</b><small>Своя зарплата: месяц одной суммой</small></span></button>
+   </div>
+  </div>
+  <div class="ph-wrap bl"><div class="phn" id="rl-phone"><div class="phn-s">
+   <div class="notch"></div>
+   <div class="rs-h"><span class="mark"><i data-i="flower-2"></i></span><span><b translate="no">эпилания</b><small id="rl-name">Собственник</small></span><button id="rl-dark" aria-pressed="false" aria-label="Тёмная тема"><i data-i="moon"></i></button></div>
+   <div class="rs-b" id="rl-body"></div>
+  </div></div></div>
+ </div>
+</section>
+
+<section class="band" id="connections" style="padding-top:0">
+ <div class="wrap">
+  <div class="conn">
+   <div>
+    <h2>Подключения</h2>
+    <p class="lead">Мессенджеры, соцсети, сайт и телефония работают внутри CRM.</p>
+    <ul class="intl" id="int-list">
+     <li data-k="ms"><span class="ic" style="background:var(--c1)"><i data-i="send"></i></span><span><b>Мессенджеры</b>переписка с клиентом прямо из его карточки</span></li>
+     <li data-k="sn"><span class="ic" style="background:var(--c5)"><i data-i="message-circle"></i></span><span><b>Соцсети</b>сообщения и заявки в «Переписке» и в сделках</span></li>
+     <li data-k="ph"><span class="ic" style="background:var(--c3)"><i data-i="phone"></i></span><span><b>Телефония</b>журнал звонков, записи разговоров, звонок из карточки</span></li>
+     <li data-k="st"><span class="ic" style="background:var(--c4)"><i data-i="globe"></i></span><span><b>Сайт</b>заявки с форм сразу попадают в воронку</span></li>
+     <li data-k="ow"><span class="ic" style="background:var(--act)"><i data-i="calendar-days"></i></span><span><b>Онлайн-запись</b>своя ссылка для сайта, соцсетей и карт</span></li>
+    </ul>
+   </div>
+   <div class="cloud" id="cloud" aria-label="Подключения">
+    <div class="rg" style="width:56%"></div><div class="rg" style="width:84%"></div><div class="rg" style="width:110%"></div>
+    <div class="hub"><span class="mark"><i data-i="flower-2"></i></span></div>
+    <button data-k="ow" style="left:50%;top:8%"><span class="ic" style="background:var(--act)"><i data-i="calendar-days"></i></span>Онлайн-запись</button>
+    <button data-k="ms" style="left:21%;top:33%;animation-delay:1s"><span class="ic" style="background:var(--c1)"><i data-i="send"></i></span>Мессенджеры</button>
+    <button data-k="sn" style="left:80%;top:36%;animation-delay:2s"><span class="ic" style="background:var(--c5)"><i data-i="message-circle"></i></span>Соцсети</button>
+    <button data-k="ph" style="left:74%;top:82%;animation-delay:.5s"><span class="ic" style="background:var(--c3)"><i data-i="phone"></i></span>Телефония</button>
+    <button data-k="st" style="left:24%;top:78%;animation-delay:1.5s"><span class="ic" style="background:var(--c4)"><i data-i="globe"></i></span>Сайт</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band nums" id="cta">
+ <div class="wrap cta-in">
+  <h2>Одна CRM для салона и сети филиалов</h2>
+  <p class="lead">Филиалы, услуги, мастера, воронки и права сотрудников настраиваются под ваш салон.</p>
+  <div class="row"><button class="btn act" data-go="sec:overview">Что умеет CRM</button><button class="btn soft" data-go="sec:booking">Попробовать онлайн-запись</button></div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap ft">
+  <div><a class="logo" href="#top" data-go="top"><span class="mark"><i data-i="flower-2"></i></span><span><b translate="no">эпилания</b><small>CRM для индустрии красоты</small></span></a><p class="note">Имена, филиалы, суммы и графики на экранах условные.</p></div>
+  <div><h4>Разделы</h4><ul>
+   <li><button data-go="sec:overview">Обзор сети</button></li><li><button data-go="sec:journal">Журнал</button></li><li><button data-go="sec:deals">Сделки</button></li><li><button data-go="sec:clients">Клиенты</button></li><li><button data-go="sec:chats">Переписка</button></li><li><button data-go="sec:tasks">Задачи</button></li><li><button data-go="sec:finance">Финансы</button></li><li><button data-go="sec:payroll">Зарплата</button></li><li><button data-go="sec:channels">Каналы</button></li><li><button data-go="sec:booking">Онлайн-запись</button></li>
+  </ul></div>
+  <div><h4>Ещё</h4><ul style="columns:1">
+   <li><button data-go="niches">Для кого</button></li><li><button data-go="auto">Что CRM делает сама</button></li><li><button data-go="roles">Роли и права</button></li><li><button data-go="connections">Подключения</button></li>
+  </ul></div>
+  <div class="bot"><span>CRM для салонов красоты и сетей студий</span></div>
+ </div>
+</footer>
+
+<script>
+{
+const I={"flower-2":"<path d=\"M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1\"/><circle cx=\"12\" cy=\"8\" r=\"2\"/><path d=\"M12 10v12\"/><path d=\"M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z\"/><path d=\"M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z\"/>","calendar-days":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>","target":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>","contact-round":"<path d=\"M16 2v2\"/><path d=\"M17.915 22a6 6 0 0 0-12 0\"/><path d=\"M8 2v2\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/>","message-circle":"<path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\"/>","list-todo":"<path d=\"M13 5h8\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/><path d=\"m3 17 2 2 4-4\"/><rect x=\"3\" y=\"4\" width=\"6\" height=\"6\" rx=\"1\"/>","copy-check":"<path d=\"m12 15 2 2 4-4\"/><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>","building-2":"<path d=\"M10 12h4\"/><path d=\"M10 8h4\"/><path d=\"M14 21v-3a2 2 0 0 0-4 0v3\"/><path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\"/><path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\"/>","wallet":"<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"/><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/>","calculator":"<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\"/><line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\"/><path d=\"M16 10h.01\"/><path d=\"M12 10h.01\"/><path d=\"M8 10h.01\"/><path d=\"M12 14h.01\"/><path d=\"M8 14h.01\"/><path d=\"M12 18h.01\"/><path d=\"M8 18h.01\"/>","trending-up":"<path d=\"M16 7h6v6\"/><path d=\"m22 7-8.5 8.5-5-5L2 17\"/>","settings-2":"<path d=\"M14 17H5\"/><path d=\"M19 7h-9\"/><circle cx=\"17\" cy=\"17\" r=\"3\"/><circle cx=\"7\" cy=\"7\" r=\"3\"/>","layout-dashboard":"<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/>","phone":"<path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\"/>","gift":"<path d=\"M12 7v14\"/><path d=\"M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\"/><path d=\"M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5\"/><rect x=\"3\" y=\"7\" width=\"18\" height=\"4\" rx=\"1\"/>","ticket":"<path d=\"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\"/><path d=\"M13 5v2\"/><path d=\"M13 17v2\"/><path d=\"M13 11v2\"/>","credit-card":"<rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\"/><line x1=\"2\" x2=\"22\" y1=\"10\" y2=\"10\"/>","send":"<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\"/><path d=\"m21.854 2.147-10.94 10.939\"/>","globe":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/>","check":"<path d=\"M20 6 9 17l-5-5\"/>","arrow-right":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","chevron-down":"<path d=\"m6 9 6 6 6-6\"/>","menu":"<path d=\"M4 5h16\"/><path d=\"M4 12h16\"/><path d=\"M4 19h16\"/>","x":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>","bell":"<path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/>","link":"<path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"/><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"/>","star":"<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/>","clock-3":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6h4\"/>","sparkles":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/><path d=\"M20 2v4\"/><path d=\"M22 4h-4\"/><circle cx=\"4\" cy=\"20\" r=\"2\"/>","shield-check":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.810 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>","smartphone":"<rect width=\"14\" height=\"20\" x=\"5\" y=\"2\" rx=\"2\" ry=\"2\"/><path d=\"M12 18h.01\"/>","moon":"<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\"/>","chevron-left":"<path d=\"m15 18-6-6 6-6\"/>","chevron-right":"<path d=\"m9 18 6-6-6-6\"/>","plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","mic":"<path d=\"M12 19v3\"/><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"/><rect x=\"9\" y=\"2\" width=\"6\" height=\"13\" rx=\"3\"/>","search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","pause":"<rect x=\"6\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/><rect x=\"14\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/>","play":"<path d=\"M6 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L7.5 3.64A1 1 0 0 0 6 4.5z\"/>"};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${I[n]||''}</svg>`;
+const icons=(r=document)=>$$('i[data-i]',r).forEach(e=>{const t=document.createElement('template');t.innerHTML=ic(e.dataset.i);const s=t.content.firstChild;if(e.className)s.classList.add(...e.className.split(' '));e.replaceWith(s)});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Math.round(n).toLocaleString('ru-RU');const rub=n=>fmt(n)+' ₽';
+const rnd=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const hash=str=>{let h=2166136261;for(const c of str){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const smooth=p=>{if(p.length<2)return'';let d=`M${p[0][0].toFixed(1)},${p[0][1].toFixed(1)}`;for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c;d+=` C${(b[0]+(c[0]-a[0])/6).toFixed(1)},${(b[1]+(c[1]-a[1])/6).toFixed(1)} ${(c[0]-(e[0]-b[0])/6).toFixed(1)},${(c[1]-(e[1]-b[1])/6).toFixed(1)} ${c[0].toFixed(1)},${c[1].toFixed(1)}`}return d};
+const vis=new Map();const io=new IntersectionObserver(es=>es.forEach(e=>vis.set(e.target,e.isIntersecting)),{threshold:.2});
+const seen=el=>{io.observe(el);return()=>vis.get(el)&&!document.hidden};
+
+/* меню */
+const hd=$('#hd');
+addEventListener('scroll',()=>hd.classList.toggle('scr',scrollY>8),{passive:true});
+const mob=$('#m-mob');
+mob.innerHTML='<p class="mg-t">Возможности</p>'+$('#g-cap').outerHTML.replace(' id="g-cap"','')+'<p class="mg-t" style="margin-top:14px">Для кого</p>'+$('#g-role').outerHTML.replace(' id="g-role"','')+'<div class="mob-links"><a class="btn soft sm" href="#connections" data-go="connections">Подключения</a><button class="btn act sm" data-go="sec:booking">Попробовать запись</button></div>';
+let openId=null,ht;
+const closeMenus=()=>{$$('.mega').forEach(m=>m.hidden=true);$$('[data-open]').forEach(b=>b.setAttribute('aria-expanded','false'));openId=null;const bg=$('#burger');bg.innerHTML=ic('menu')};
+const openMenu=id=>{if(openId===id)return;closeMenus();$('#'+id).hidden=false;$$(`[data-open="${id}"]`).forEach(b=>b.setAttribute('aria-expanded','true'));openId=id;if(id==='m-mob')$('#burger').innerHTML=ic('x')};
+$$('[data-open]').forEach(b=>{
+ b.addEventListener('click',e=>{e.stopPropagation();clearTimeout(ht);openId===b.dataset.open?closeMenus():openMenu(b.dataset.open)});
+});
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+ $$('.nv [data-open]').forEach(b=>{b.addEventListener('mouseenter',()=>{clearTimeout(ht);ht=setTimeout(()=>openMenu(b.dataset.open),120)});b.addEventListener('mouseleave',()=>{clearTimeout(ht);ht=setTimeout(closeMenus,260)})});
+ $$('#m-cap,#m-role').forEach(m=>{m.addEventListener('mouseenter',()=>clearTimeout(ht));m.addEventListener('mouseleave',()=>{clearTimeout(ht);ht=setTimeout(closeMenus,260)})});
+}
+document.addEventListener('click',e=>{if(openId&&!e.target.closest('.mega'))closeMenus();if(!e.target.closest('.dd'))closeDDs();if(!e.target.closest('.fm')&&!e.target.closest('.dl'))closeFM()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenus();closeDDs();closeFM()}});
+
+/* переходы */
+const scrollTo=id=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})};
+function go(t){closeMenus();
+ if(t.startsWith('sec:')){selTab(t.slice(4));scrollTo('scb')}
+ else if(t.startsWith('role:')){selRole(t.slice(5));scrollTo('roles');if(t==='role:master'&&!$('#rl-phone').classList.contains('dk'))$('#rl-dark').click()}
+ else if(t.startsWith('niche:')){nTouched=true;nSel(t.slice(6));scrollTo('niches')}
+ else scrollTo(t)}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;e.preventDefault();go(g.dataset.go)});
+
+/* свои выпадающие списки */
+function closeDDs(except){$$('.dd').forEach(d=>{if(d===except)return;$('.dd-l',d).hidden=true;$('.dd-b',d).setAttribute('aria-expanded','false')})}
+function dd(id,on){const d=$('#'+id),b=$('.dd-b',d),l=$('.dd-l',d);
+ const open=()=>{closeDDs(d);l.hidden=false;b.setAttribute('aria-expanded','true');d.classList.remove('rt');const r=l.getBoundingClientRect();if(r.right>innerWidth-8)d.classList.add('rt');if(d.classList.contains('rt')&&l.getBoundingClientRect().left<8)d.classList.remove('rt');const sel=$('[aria-selected=true]',l)||l.firstElementChild;$$('li',l).forEach(x=>x.classList.toggle('kb',x===sel))};
+ const close=()=>{l.hidden=true;b.setAttribute('aria-expanded','false')};
+ const pick=li=>{$$('li',l).forEach(x=>x.setAttribute('aria-selected',x===li?'true':'false'));$('span',b).textContent=li.textContent;close();b.focus();on(li.dataset.v)};
+ b.addEventListener('click',e=>{e.stopPropagation();l.hidden?open():close()});
+ l.addEventListener('click',e=>{const li=e.target.closest('li');if(li)pick(li)});
+ d.addEventListener('keydown',e=>{if(l.hidden){if(e.key==='ArrowDown'){e.preventDefault();open()}return}const it=$$('li',l);let k=it.findIndex(x=>x.classList.contains('kb'));if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();k=(k+(e.key==='ArrowDown'?1:-1)+it.length)%it.length;it.forEach((x,i)=>x.classList.toggle('kb',i===k));it[k].scrollIntoView({block:'nearest'})}else if(e.key==='Enter'){e.preventDefault();if(it[k])pick(it[k])}else if(e.key==='Escape')close()});
+ d.classList.remove('rt');
+}
+
+/* вкладки разделов */
+const tabs=$$('.tb');
+function selTab(id){tabs.forEach(t=>{const on=t.dataset.t===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;const p=$('#p-'+t.dataset.t);if(on){p.hidden=false;p.classList.remove('in');void p.offsetWidth;p.classList.add('in')}else p.hidden=true});
+ const t=tabs.find(x=>x.dataset.t===id),l=t.parentElement;if(l.scrollWidth>l.clientWidth+4)l.scrollTo({left:t.offsetLeft-l.offsetLeft-16,behavior:RM?'auto':'smooth'});(onTab[id]||(()=>{}))()}
+const onTab={};
+tabs.forEach(t=>{t.addEventListener('click',()=>selTab(t.dataset.t));t.addEventListener('keydown',e=>{const k=tabs.indexOf(t);let n=null;if(e.key==='ArrowDown'||e.key==='ArrowRight')n=(k+1)%tabs.length;if(e.key==='ArrowUp'||e.key==='ArrowLeft')n=(k-1+tabs.length)%tabs.length;if(n!==null){e.preventDefault();selTab(tabs[n].dataset.t);tabs[n].focus()}})});
+
+/* графики линиями */
+function chart(svg,series,xl,o={}){const W=svg.clientWidth;if(!W)return;const H=svg.clientHeight||240;const R=o.right??(W<460?96:128),L=6,T=12,B=26;
+ const all=series.flatMap(s=>s.v);let max=Math.max(...all)*1.08,min=o.zero?0:Math.min(...all)*.82;if(max===min)max=min+1;const n=Math.max(...series.map(s=>s.v.length));const N=o.n||n;
+ const x=i=>L+(W-L-R)*(N<2?0:i/(N-1)),y=v=>T+(H-T-B)*(1-(v-min)/(max-min));
+ let g='';for(let k=0;k<4;k++){const yy=(T+(H-T-B)*k/3).toFixed(1);g+=`<line class="gl" x1="${L}" x2="${W-R+6}" y1="${yy}" y2="${yy}"/>`}
+ xl.forEach(([i,t],j)=>{g+=`<text x="${x(i).toFixed(1)}" y="${H-6}" text-anchor="${j===0?'start':j===xl.length-1?'end':'middle'}">${esc(t)}</text>`});
+ const ends=[];
+ series.forEach(s=>{const p=s.v.map((v,i)=>[x(i),y(v)]);g+=`<path class="ln${s.dash||RM?'':' draw'}" pathLength="1" d="${smooth(p)}" style="stroke:${s.c}${s.dash?';stroke-dasharray:6 6;stroke-width:2':''}"/>`;const lp=p[p.length-1];if(!s.dash)g+=`<circle cx="${lp[0].toFixed(1)}" cy="${lp[1].toFixed(1)}" r="4" style="fill:${s.c}"/>`;ends.push({y:lp[1],x:lp[0],s})});
+ ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<17)ends[i].y=ends[i-1].y+17;const over=ends.length?ends[ends.length-1].y-(H-B):0;if(over>0)ends.forEach(e=>e.y-=over);
+ ends.forEach(e=>{if(e.s.label)g+=`<text class="lb" x="${(o.lx?e.x+10:W-R+12).toFixed(1)}" y="${(e.y+4).toFixed(1)}" style="fill:${e.s.c}">${esc(e.s.label)}</text>`});
+ svg.innerHTML=g}
+const watch=(svg,fn)=>{const ro=new ResizeObserver(fn);ro.observe(svg)};
+
+/* обзор сети */
+const BR=['Центральный','Северный','Южный','Западный'],BC=['var(--c1)','var(--c4)','var(--c2)','var(--c5)'];
+const MON=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
+const PER={w:{n:7,base:58e3,xl:[[0,'9 дек'],[3,'12 дек'],[6,'15 дек']]},m:{n:15,base:61e3,xl:[[0,'1 дек'],[7,'8 дек'],[14,'15 дек']]},pm:{n:30,base:57e3,xl:[[0,'1 ноя'],[14,'15 ноя'],[29,'30 ноя']]},y:{n:12,base:16.5e5,xl:[[0,'янв'],[6,'июл'],[11,'дек']]}};
+let per='m';
+const ovSeries=()=>{const P=PER[per];return BR.map((b,k)=>{const r=rnd(hash(per+b));const sc=[1.12,1,.86,.74][k];return{label:b,c:BC[k],v:Array.from({length:P.n},(_,i)=>P.base*sc*(1+.18*Math.sin(i/1.7+k*1.3)+.16*(r()-.5)+(per==='y'?.25*Math.sin((i-2)/3.8):0)))}})};
+function ovDraw(){const s=ovSeries(),rev=s.reduce((a,x)=>a+x.v.reduce((p,q)=>p+q,0),0),vis2=rev/3870;
+ $('#k-rev').textContent=rub(rev);$('#k-vis').textContent=fmt(vis2);$('#k-chk').textContent=rub(rev/vis2);$('#k-new').textContent=fmt(vis2*.17);$('#k-no').textContent=fmt(vis2*.045);
+ chart($('#ov-chart'),s.map(x=>({...x,label:x.label})),PER[per].xl)}
+dd('dd-period',v=>{per=v;ovDraw()});
+watch($('#ov-chart'),ovDraw);ovDraw();
+
+/* журнал */
+const MS={'Центральный':['Ирина','Дарья','Полина'],'Северный':['Анастасия','Виктория','Елена'],'Южный':['Ксения','Мария','София'],'Западный':['Вероника','Наталья','Таисия']};
+const NM=['Анна В.','Ольга С.','Марина К.','Екатерина Л.','Виктория Н.','Алина Р.','Светлана П.','Юлия Т.','Дарья М.','Ксения Б.','Полина Г.','Татьяна Ж.','Наталья Е.','Елена Ф.','Карина Д.','Яна О.'];
+const SV=[['Маникюр',60,1800],['Педикюр',60,3200],['Чистка лица',60,3900],['Окрашивание',120,6900],['Стрижка',60,4200],['Массаж лица',30,2600],['Маникюр и педикюр',120,5200],['Массаж спины',45,3600]];
+const DAYS=[['пн',14],['вт',15],['ср',16],['чт',17],['пт',18],['сб',19],['вс',20]];
+let jBr='Центральный',jDay=1;
+const hm=m=>`${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;
+$('#j-days').innerHTML=DAYS.map(([w,d],i)=>`<button aria-pressed="${i===jDay}" class="${i===1?'td':''}" data-d="${i}">${w}<b>${d}</b></button>`).join('');
+$('#j-days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;jDay=+b.dataset.d;$$('#j-days button').forEach(x=>x.setAttribute('aria-pressed',x===b));jDraw(true)});
+function jDraw(anim){const cols=jBr==='all'?BR.map(b=>[MS[b][0],b]):MS[jBr].map(m=>[m,jBr]);const S0=600,S1=900;let sum=0,cnt=0,nw=0;
+ let h=`<div class="hcell">Время</div>`+cols.map(([m,b])=>`<div class="hcell">${esc(m)}<small>${jBr==='all'?esc(b):'смена'}</small></div>`).join('');
+ h+=`<div class="tcol">${[600,660,720,780,840].map(t=>`<span style="top:${((t-S0)/(S1-S0)*100+1.5).toFixed(1)}%">${hm(t)}</span>`).join('')}</div>`;
+ cols.forEach(([m,b],ci)=>{const r=rnd(hash(b+m+jDay));const start=[600,600,630,660,720][Math.floor(r()*5)];let col=`<div class="jcol" style="background-size:100% ${(15/(S1-S0)*400).toFixed(2)}px">`;
+  if(start>S0)col+=`<div class="off" style="height:${((start-S0)/(S1-S0)*100).toFixed(1)}%"></div>`;
+  let t=start+[0,0,15,30][Math.floor(r()*4)];
+  while(t<S1){const s=SV[Math.floor(r()*SV.length)];if(t+s[1]>S1)break;const nmx=NM[Math.floor(r()*NM.length)];const isNew=r()<.2;
+   let st;if(jDay<1)st=r()<.9?'ok':'rd';else if(jDay===1)st=t<750?(r()<.92?'ok':'rd'):(r()<.6?'':'w');else st=r()<.55?'w':'';
+   const lab={ok:'Пришёл',rd:'Не пришёл',w:'Записан','':'Подтвердил'}[st];
+   if(st!=='rd')sum+=s[2];cnt++;if(isNew)nw++;
+   col+=`<div class="r ${st}${anim?' new':''}" style="top:${((t-S0)/(S1-S0)*100).toFixed(2)}%;height:calc(${(s[1]/(S1-S0)*100).toFixed(2)}% - 2px)" title="${lab}"><span class="tm">${hm(t)}–${hm(t+s[1])} · ${lab}</span><b>${esc(nmx)}${isNew?'<span class="nw">новичок</span>':''}</b><span class="sv">${esc(s[0])}</span></div>`;
+   t+=s[1]+[0,0,15,15,30,45][Math.floor(r()*6)]}
+  if(jDay===1)col+=`<div class="nowl" style="animation:none;top:${((760-S0)/(S1-S0)*100).toFixed(1)}%"></div>`;
+  h+=col+'</div>'});
+ const g=$('#j-grid');g.style.setProperty('--n',cols.length);g.innerHTML=h;
+ $('#j-sum').innerHTML=`<span>Записей <b>${cnt}</b></span><span>Новичков <b>${nw}</b></span><span>Сумма за день <b>${rub(sum)}</b></span><span>10:00–15:00</span>`}
+dd('dd-branch',v=>{jBr=v;jDraw(true)});jDraw(false);
+
+/* запись и оплата */
+const VS={cash:'Наличные',card:'Карта',pkg:'Абонемент',cert:'Сертификат',bonus:'Бонусы',sell:'Карта'};
+function vDraw(m){let lines=[['Маникюр','1 800 ₽'],['Педикюр','3 200 ₽'],['Скидка 10%','−500 ₽']],tot=4500,pay=`Оплата: ${VS[m]}`;
+ if(m==='pkg'){lines=[['Массаж спины','абонемент'],['Педикюр','3 200 ₽'],['Скидка 10% на педикюр','−320 ₽']];tot=2880;pay='Массаж спины списан с абонемента, осталось 3'}
+ if(m==='cert'){pay='С сертификата 2 000 ₽, остальное картой'}
+ if(m==='bonus'){lines.push(['Бонусами','−1 250 ₽']);tot=3250;pay='Остаток картой'}
+ if(m==='sell'){lines.push(['Абонемент «Педикюр · 6»','14 400 ₽']);tot=18900;pay='Абонемент продан прямо в записи'}
+ $('#v-chk').innerHTML=`<b>Чек</b>${lines.map(([a,b])=>`<div class="ln2"><span>${a}</span><span>${b}</span></div>`).join('')}<hr><div class="ln2 tot"><span>Итого</span><span>${rub(tot)}</span></div><div class="pay">${pay}</div><button class="btn act" type="button">Провести оплату</button>`}
+$('#v-tiles').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;$$('#v-tiles .tile').forEach(x=>x.setAttribute('aria-checked',x===t));vDraw(t.dataset.m)});
+$('#v-tiles').addEventListener('keydown',e=>{if(!['ArrowRight','ArrowLeft','ArrowDown','ArrowUp'].includes(e.key))return;e.preventDefault();const t=$$('#v-tiles .tile'),k=t.findIndex(x=>x===document.activeElement),n=t[(k+(e.key==='ArrowRight'||e.key==='ArrowDown'?1:-1)+t.length)%t.length];n.focus();n.click()});
+vDraw('card');
+
+/* клиенты */
+const CL=[
+ {seg:'Все',n:'Ольга Смирнова',i:'ОС',tags:[['Повторная',''],['Абонемент','gr']],k:[['Визитов','14'],['Потрачено','63 900 ₽'],['Бонусы','1 250 ₽'],['Счёт','2 000 ₽']],
+  h:{'История':[['вт, 15 декабря · Центральный','Маникюр, педикюр · Ирина','4 500 ₽'],['пн, 17 ноября · Центральный','Массаж спины · абонемент','—'],['чт, 16 октября · Южный','Чистка лица · Ксения','3 900 ₽']],'Абонементы':[['Массаж спины · 10 процедур','осталось 4, до 12 марта','18 000 ₽'],['Массаж лица · 6 процедур','в архиве, израсходован','14 400 ₽']],'Платежи':[['15 декабря','карта · визит','4 500 ₽'],['15 декабря','рассрочка · второй взнос','6 000 ₽'],['3 ноября','пополнение счёта','2 000 ₽']],'Переписка':[['Telegram · сегодня','«Спасибо, до встречи!»',''],['Звонок · 14 декабря','входящий, 2:48 · запись разговора',''],['ВКонтакте · 2 декабря','«Есть окно в субботу?»','']]}},
+ {seg:'Новые',n:'Алина Романова',i:'АР',tags:[['Новичок','rs'],['Сайт','']],k:[['Визитов','1'],['Потрачено','1 800 ₽'],['Бонусы','0 ₽'],['Счёт','0 ₽']],h:{'История':[['пн, 8 декабря · Западный','Маникюр · Вероника','1 800 ₽']],'Абонементы':[],'Платежи':[['8 декабря','наличные · визит','1 800 ₽']],'Переписка':[['Сайт · 7 декабря','заявка с формы','']]}},
+ {seg:'Повторные',n:'Марина Кузнецова',i:'МК',tags:[['Повторная',''],['Рекомендация','']],k:[['Визитов','9'],['Потрачено','41 200 ₽'],['Бонусы','820 ₽'],['Счёт','0 ₽']],h:{'История':[['сб, 13 декабря · Северный','Окрашивание · Виктория','6 900 ₽'],['сб, 15 ноября · Северный','Окрашивание · Виктория','6 900 ₽']],'Абонементы':[],'Платежи':[['13 декабря','карта · визит','6 900 ₽']],'Переписка':[['Instagram · 12 декабря','«Подтверждаю запись»','']]}},
+ {seg:'Потерянные',n:'Светлана Павлова',i:'СП',tags:[['Потерянная','yl'],['Не была 94 дня','yl']],k:[['Визитов','5'],['Потрачено','19 500 ₽'],['Бонусы','400 ₽'],['Счёт','0 ₽']],h:{'История':[['ср, 10 сентября · Центральный','Педикюр · Дарья','3 200 ₽']],'Абонементы':[],'Платежи':[['10 сентября','карта · визит','3 200 ₽']],'Переписка':[['Задача · сегодня','«Связаться: давно не была»','']]}},
+ {seg:'Заканчивается абонемент',n:'Юлия Титова',i:'ЮТ',tags:[['Абонемент','gr'],['Осталась 1 процедура','rs']],k:[['Визитов','11'],['Потрачено','37 800 ₽'],['Бонусы','600 ₽'],['Счёт','0 ₽']],h:{'История':[['пт, 12 декабря · Южный','Массаж спины · абонемент','—']],'Абонементы':[['Массаж спины · 8','осталась 1, до 20 января','28 000 ₽']],'Платежи':[['2 октября','карта · абонемент','28 000 ₽']],'Переписка':[['Задача · сегодня','«Предложить новый абонемент»','']]}},
+ {seg:'С долгом',n:'Дарья Морозова',i:'ДМ',tags:[['Долг 6 000 ₽','rs'],['Рассрочка','']],k:[['Визитов','4'],['Потрачено','12 000 ₽'],['Бонусы','0 ₽'],['Долг','6 000 ₽']],h:{'История':[['чт, 4 декабря · Центральный','Массаж лица · абонемент','—']],'Абонементы':[['Массаж лица · 8','долг 6 000 ₽ по рассрочке','24 000 ₽']],'Платежи':[['4 ноября','карта · первый взнос','12 000 ₽'],['4 декабря','рассрочка · второй взнос','6 000 ₽']],'Переписка':[['Задача · завтра','«Напомнить о платеже»','']]}}];
+let cSeg=0,cTab='История';
+$('#c-segs').innerHTML=CL.map((c,i)=>`<button aria-pressed="${i===0}" data-i="${i}">${c.seg==='Все'?'Все клиенты':c.seg}</button>`).join('');
+$('#c-segs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cSeg=+b.dataset.i;$$('#c-segs button').forEach(x=>x.setAttribute('aria-pressed',x===b));cDraw()});
+function cDraw(){const c=CL[cSeg],rows=c.h[cTab]||[];
+ $('#c-card').innerHTML=`<div class="cc-top"><span class="av">${c.i}</span><div><b>${esc(c.n)}</b><small>+7 900 000-00-00 · вся сеть</small></div><button class="icb" aria-label="Позвонить">${ic('phone')}</button></div>
+ <div class="tags">${c.tags.map(([t,k])=>`<span class="tag ${k}">${esc(t)}</span>`).join('')}</div>
+ <div class="cc-k">${c.k.map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('')}</div>
+ <div class="utabs" role="tablist">${['История','Абонементы','Платежи','Переписка'].map(t=>`<button role="tab" aria-selected="${t===cTab}" data-t="${t}">${t==='Переписка'?'Переписка и звонки':t}</button>`).join('')}</div>
+ <div class="lst">${rows.length?rows.map(([a,b,s])=>`<div class="it"><span>${esc(a)}<small style="display:block">${esc(b)}</small></span><span class="rt">${esc(s)}</span></div>`).join(''):'<div class="it"><span class="muted">Абонементов нет</span></div>'}</div>`;
+ $$('#c-card .utabs button').forEach(b=>b.addEventListener('click',()=>{cTab=b.dataset.t;cDraw()}))}
+cDraw();
+
+/* переписка */
+const CH={Telegram:'var(--c1)','ВКонтакте':'var(--c5)','Авито':'var(--c2)',Instagram:'var(--c4)'};
+const CHATS=[
+ {n:'Анна В.',i:'АВ',ch:'Telegram',un:2,nw:false,m:[['in','Здравствуйте! Хочу записаться на маникюр','11:02'],['call','Входящий звонок · 2:48','11:10'],['in','Можно на четверг после шести?','11:14']]},
+ {n:'Карина Д.',i:'КД',ch:'ВКонтакте',un:1,nw:true,m:[['in','Добрый день, сколько стоит педикюр?','10:41']]},
+ {n:'Яна О.',i:'ЯО',ch:'Авито',un:1,nw:true,m:[['in','Есть окно вечером в Южном?','10:15']]},
+ {n:'Марина К.',i:'МК',ch:'Instagram',un:0,nw:false,m:[['in','Подтверждаю запись на субботу','09:30'],['me','Спасибо! Ждём вас в 12:00 💐'.replace(' 💐',''),'09:32']]},
+ {n:'Ольга С.',i:'ОС',ch:'Telegram',un:0,nw:false,m:[['me','Ольга, напоминаем о записи завтра в 12:30','вчера'],['in','Спасибо, до встречи!','вчера']]}];
+const TPL=[['Адрес и вход','Мы на Мира, 12: вход с торца здания, второй этаж'],['Подготовка','Приходите за 10 минут до начала, на чистку лица без макияжа'],['Свободное время','В четверг свободно 18:00 и 19:30, на какое время записать?'],['Цены','Маникюр 1 800 ₽, педикюр 3 200 ₽, вместе выгоднее на 10%']];
+let chF='all',chA=0;
+function chDraw(){const un=CHATS.filter(c=>c.un>0).length,nw=CHATS.filter(c=>c.nw).length;
+ $('#ch-fold').innerHTML=[['all','Все',''],['un','Не отвечены',un],['nw','Новые обращения',nw]].map(([k,t,c])=>`<button aria-pressed="${k===chF}" data-f="${k}">${t}${c?`<em>${c}</em>`:''}</button>`).join('');
+ const list=CHATS.map((c,i)=>[c,i]).filter(([c])=>chF==='all'||(chF==='un'&&c.un>0)||(chF==='nw'&&c.nw));
+ $('#ch-list').innerHTML=list.map(([c,i])=>`<button class="crow${c.un?' un':''}" aria-current="${i===chA}" data-c="${i}"><span class="av">${c.i}</span><b>${esc(c.n)}</b>${c.un?`<span class="cnt">${c.un}</span>`:'<span></span>'}<small><span class="chb"><i style="background:${CH[c.ch]}"></i>${c.ch}</span> · ${esc(c.m[c.m.length-1][1])}</small></button>`).join('')||'<p class="muted" style="padding:14px">Все отвечены</p>';
+ const c=CHATS[chA];
+ $('#ch-h').innerHTML=`<span class="av" style="width:34px;height:34px;font-size:13px">${c.i}</span><span><b>${esc(c.n)}</b><br><span class="chb"><i style="background:${CH[c.ch]}"></i>${c.ch}</span></span><a href="#sections" data-go="sec:clients">Карточка клиента →</a>`;
+ $('#ch-msgs').innerHTML=c.m.map(([w,t,tm])=>w==='call'?`<div class="bb call"><button class="play" aria-label="Слушать запись разговора">${ic('play')}</button><span><svg class="wave" viewBox="0 0 150 28"><path class="bg" d="M2 14 C12 4 18 24 28 14 S44 2 54 14 S70 26 80 14 S96 6 106 14 S122 22 132 14 S144 8 148 14"/><path class="fg" pathLength="1" d="M2 14 C12 4 18 24 28 14 S44 2 54 14 S70 26 80 14 S96 6 106 14 S122 22 132 14 S144 8 148 14"/></svg><small style="text-align:left">${esc(t)} · запись разговора</small></span></div>`:`<div class="bb${w==='me'?' me':''}">${esc(t)}<small>${tm}</small></div>`).join('');
+ const ms=$('#ch-msgs');ms.scrollTop=ms.scrollHeight;
+ $('#ch-tpl').innerHTML=TPL.map(([t],i)=>`<button data-t="${i}">${t}</button>`).join('')}
+$('#ch-fold').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;chF=b.dataset.f;chDraw()});
+$('#ch-list').addEventListener('click',e=>{const b=e.target.closest('.crow');if(!b)return;chA=+b.dataset.c;CHATS[chA].nw=false;chDraw()});
+$('#ch-tpl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=CHATS[chA],ms=$('#ch-msgs');const ty=document.createElement('div');ty.className='typing';ty.textContent='Администратор печатает…';ms.append(ty);ms.scrollTop=ms.scrollHeight;
+ setTimeout(()=>{c.m.push(['me',TPL[+b.dataset.t][1],'сейчас']);c.un=0;c.nw=false;chDraw()},RM?0:600)});
+$('#ch-msgs').addEventListener('click',e=>{const p=e.target.closest('.play');if(!p)return;const w=p.parentElement.querySelector('.wave');const on=!w.classList.contains('on');w.classList.remove('on');void w.offsetWidth;if(on)w.classList.add('on');p.innerHTML=ic(on?'pause':'play');p.setAttribute('aria-label',on?'Пауза':'Слушать запись разговора')});
+chDraw();
+const chIn=seen($('#p-chats'));let chT=0;
+setInterval(()=>{if(RM||!chIn()||$('#p-chats').hidden)return;chT++;if(chT%3)return;const c=CHATS[1];if(c.m.length<4&&chA!==1){c.m.push(['in','А если взять абонемент, будет скидка?','сейчас']);c.un++;chDraw()}},3000);
+
+/* задачи */
+const HN=[['lost','Потеряшки',12,'давно не были'],['pkg','Заканчивается абонемент',7,'осталось 1–2 процедуры'],['debt','Должники',4,'долг или рассрочка'],['conf','Не подтвердили',9,'запись на завтра']];
+const TK=[['lost','Связаться: давно не была','Светлана П. · Центральный','сегодня',1],['conf','Подтвердить запись на завтра','Анна В. · 12:30','до 18:00',0],['pkg','Предложить новый абонемент','Юлия Т. · Южный','сегодня',0],['debt','Напомнить о платеже по рассрочке','Дарья М. · 6 000 ₽','завтра',1],['conf','Подтвердить запись на завтра','Карина Д. · 17:00','до 18:00',0],['lost','Связаться: была 4 месяца назад','Елена Ф. · Западный','сегодня',0]];
+const done=new Set();let tH=null,tV='list';
+$('#t-hints').innerHTML=HN.map(([k,t,n,s])=>`<button class="hint" aria-pressed="false" data-h="${k}"><b>${n}</b><span>${t}</span><small>${s}</small></button>`).join('');
+$('#t-hints').addEventListener('click',e=>{const b=e.target.closest('.hint');if(!b)return;tH=tH===b.dataset.h?null:b.dataset.h;$$('#t-hints .hint').forEach(x=>x.setAttribute('aria-pressed',x.dataset.h===tH));tDraw()});
+$('#t-view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tV=b.dataset.v;$$('#t-view button').forEach(x=>x.setAttribute('aria-pressed',x===b));tDraw()});
+function tDraw(){const L=TK.map((t,i)=>[t,i]).filter(([t])=>!tH||t[0]===tH);
+ if(tV==='list')$('#t-body').innerHTML='<div class="lst">'+L.map(([t,i])=>`<div class="trow${done.has(i)?' dn':''}"><button class="cb" data-k="${i}" aria-label="Отметить выполненной" aria-pressed="${done.has(i)}">${ic('check')}</button><b>${esc(t[1])}${t[4]?'<span class="ctl">Контроль</span>':''}</b><span class="due">${t[3]}</span><small>${esc(t[2])}</small></div>`).join('')+'</div>';
+ else{const cols=[['Сегодня',L.filter(([t,i])=>!done.has(i)&&t[3]!=='завтра')],['Завтра',L.filter(([t,i])=>!done.has(i)&&t[3]==='завтра')],['Выполнено',L.filter(([t,i])=>done.has(i))]];
+  $('#t-body').innerHTML='<div class="tboard">'+cols.map(([h,a])=>`<div><h4>${h} · ${a.length}</h4>${a.map(([t])=>`<div class="tcard"><b>${esc(t[1])}</b><small>${esc(t[2])}</small></div>`).join('')}</div>`).join('')+'</div>'}}
+$('#t-body').addEventListener('click',e=>{const b=e.target.closest('.cb');if(!b)return;const k=+b.dataset.k;done.has(k)?done.delete(k):done.add(k);tDraw()});
+tDraw();
+
+/* абонементы */
+let pkU=6,pkF=false;
+function pkDraw(){const ar=pkU>=10;
+ $('#pk-card').innerHTML=`<div class="hdl"><b>Массаж спины<br>10 процедур</b><span class="st ${ar?'ar':pkF?'fz':''}">${ar?'В архиве':pkF?'Заморожен':'Активен'}</span></div>
+ <div class="dots" aria-label="Использовано ${pkU} из 10">${Array.from({length:10},(_,i)=>`<i class="${i<pkU?'u':''}"></i>`).join('')}</div>
+ <div class="k3"><div><small>Осталось</small><b>${10-pkU} из 10</b></div><div><small>Действует до</small><b>${pkF?'сдвигается':'12 марта'}</b></div><div><small>Долг</small><b>6 000 ₽</b></div></div>
+ <p class="muted" style="font-size:14px">${ar?'Все процедуры использованы, абонемент ушёл в архив израсходованных':pkF?'Заморожен с 15 декабря: при разморозке срок сдвинется на дни заморозки':'Продажа 15 ноября · Центральный · рассрочка на 3 платежа'}</p>
+ <div class="row">${ar?'<button class="btn soft" data-p="reset">Начать заново</button>':`<button class="btn act" data-p="use"${pkF?' disabled style="opacity:.5"':''}>Списать процедуру</button><button class="btn ghostb" data-p="frz">${pkF?'Разморозить':'Заморозить'}</button>`}</div>`}
+$('#pk-card').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b||b.disabled)return;const p=b.dataset.p;if(p==='use')pkU++;if(p==='frz')pkF=!pkF;if(p==='reset'){pkU=6;pkF=false}pkDraw()});
+pkDraw();
+
+/* финансы */
+let fB=0;
+const KS=[[412800,268500,154300],[136200,92400,51800],[118900,76300,44100],[89700,55200,33900],[68000,44600,24500]];
+const DB=[['Центральный',18400],['Северный',9600],['Южный',12000],['Западный',4200]];
+const PAYS=[['Ольга С.','карта · визит',4500],['Анна В.','наличные · визит',1800],['Юлия Т.','абонемент · рассрочка',6000],['Марина К.','карта · визит',6900],['Карина Д.','сертификат',5000],['Алина Р.','карта · визит',3200],['Екатерина Л.','бонусы и карта',2600],['Яна О.','наличные · визит',3900]];
+let fFeed=PAYS.slice(0,5).map((p,i)=>[...p,`${12-i}:${['40','15','05','30','10'][i]}`]),fN=5,fClock=12*60+40;
+function fDraw(){const k=KS[fB];$('#f-kass').innerHTML=[['wallet','Наличные',k[2]],['credit-card','Карта',k[1]],['building-2','Расчётный счёт',k[0]-k[1]-k[2]+150000]].map(([i,t,v])=>`<div class="kas"><small>${ic(i)}${t}</small><b>${rub(v)}</b></div>`).join('');
+ const ds=fB?[DB[fB-1]]:DB;$('#f-debt').innerHTML=ds.map(([b,v])=>`<div class="it"><span>${b}<small style="display:block">${Math.round(v/3000)} клиента с долгом</small></span><span class="rt">${rub(v)}</span></div>`).join('')+(fB?'':`<div class="it"><span><b>Вся сеть</b></span><span class="rt"><b>${rub(DB.reduce((a,x)=>a+x[1],0))}</b></span></div>`)}
+const fFeedDraw=()=>{$('#f-feed').innerHTML=fFeed.map(([n,s,v,t])=>`<div class="it"><span>${esc(n)}<small style="display:block">${t} · ${s}</small></span><span class="rt">${rub(v)}</span></div>`).join('')};
+dd('dd-fin',v=>{fB=+v;fDraw()});fDraw();fFeedDraw();
+const fIn=seen($('#p-finance'));
+setInterval(()=>{if(RM||!fIn()||$('#p-finance').hidden)return;fClock+=7;const p=PAYS[fN++%PAYS.length];fFeed.unshift([...p,hm(fClock)]);fFeed=fFeed.slice(0,5);fFeedDraw()},3500);
+
+/* зарплата */
+let prM='dec';
+const PRD={dec:{sum:86420,plan:180000,days:31,upto:15,tag:'план 180 000 ₽ · выполнен на 48%',xl:[[0,'1 дек'],[14,'15 дек'],[30,'31 дек']]},nov:{sum:178640,plan:170000,days:30,upto:30,tag:'план выполнен · премия 5 000 ₽',xl:[[0,'1 ноя'],[14,'15 ноя'],[29,'30 ноя']]}};
+function prDraw(){const P=PRD[prM],r=rnd(hash(prM));let acc=0;const v=[];for(let i=0;i<P.upto;i++){acc+=P.sum/P.upto*(.55+r()*.9);v.push(acc)}const f=P.sum/acc;for(let i=0;i<v.length;i++)v[i]*=f;
+ $('#pr-sum').textContent=rub(P.sum);$('#pr-tag').textContent=P.tag;
+ chart($('#pr-chart'),[{v:Array.from({length:P.days},(_,i)=>P.plan*(i+1)/P.days),c:'var(--input)',dash:1},{v,c:'var(--act)',label:prM==='dec'?'сегодня':'итог'}],P.xl,{zero:1,n:P.days,right:16,lx:1});
+ const L=prM==='dec'?[['Услуги','40% от суммы услуг','71 320 ₽'],['Особая ставка','Окрашивание · 500 ₽ за процедуру','4 000 ₽'],['С продажи абонементов','5%','8 600 ₽'],['Товары','10%','2 500 ₽'],['Премия за план','при 180 000 ₽ услуг','—']]:[['Услуги','40% от суммы услуг','142 560 ₽'],['Особая ставка','Окрашивание · 500 ₽ за процедуру','9 500 ₽'],['С продажи абонементов','5%','17 380 ₽'],['Товары','10%','4 200 ₽'],['Премия за план','план 170 000 ₽ выполнен','5 000 ₽']];
+ $('#pr-list').innerHTML=L.map(([a,b,c])=>`<div class="it"><span>${a}<small style="display:block">${b}</small></span><span class="rt">${c}</span></div>`).join('')}
+$('#pr-m').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;prM=b.dataset.v;$$('#pr-m button').forEach(x=>x.setAttribute('aria-pressed',x===b));prDraw()});
+watch($('#pr-chart'),prDraw);prDraw();
+
+/* каналы */
+const SRC=[['Telegram',46,21,128400],['Сайт',58,19,104900],['ВКонтакте',31,12,71200],['Авито',27,9,52600],['Instagram',22,8,48100],['Яндекс карты',18,7,44300],['Рекомендация',12,5,36800],['2ГИС',0,0,0]];
+$('#ch-src').innerHTML=SRC.map(([n,l,d,v])=>{const r=rnd(hash(n));const p=Array.from({length:8},(_,i)=>[2+i*12.3,l?22-(l/58*12+r()*8)*(.6+.4*Math.sin(i/2)):22]);return`<tr><td>${n}</td><td>${l}</td><td>${d}</td><td>${rub(v)}</td><td><svg class="spk" viewBox="0 0 90 26" aria-hidden="true"><path d="${smooth(p)}" style="stroke:${l?'var(--c1)':'var(--input)'}"/></svg></td></tr>`}).join('')+`<tr><td>Все каналы</td><td>214</td><td>81</td><td>${rub(486300)}</td><td></td></tr>`;
+
+/* сотрудники */
+const SM=[['Ирина','Центральный'],['Дарья','Центральный'],['Полина','Центральный'],['Ирина','Южный']];
+const SH=[['09–20','09–20','','','09–20','10–18',''],['','10–21','10–21','10–21','','','12–20'],['12–20','','12–20','12–20','12–20','',''],['','','','','','','10–19']];
+$('#st-grid').innerHTML='<div></div>'+DAYS.map(([w,d],i)=>`<div class="h${i===1?' td':''}">${w}, ${d}</div>`).join('')+SM.map(([n,b],k)=>`<div class="nm">${n}<br><small class="muted" style="font-weight:400">${b}</small></div>`+SH[k].map((s,i)=>`<div class="${s?'sh'+(k===3?' ev':''):'ofd'}${i===1?' tdc':''}">${s||'выходной'}</div>`).join('')).join('');
+
+/* форматы салонов */
+const NI={
+ salon:{f:['Несколько услуг и товаров в одной записи, скидки','Оплата сертификатом и бонусами','Цвет записи по статусу и метка «новичок» в журнале'],sv:[['Стрижка и укладка','60 мин','2 500 ₽'],['Окрашивание','150 мин','7 800 ₽']],nt:['Оплата','Марина К. · сертификат и карта','10 300 ₽'],pk:['Сертификат на 5 000 ₽','осталось 2 000 ₽',3,5],m:['В','Виктория','стилист']},
+ nails:{f:['Повтор записи из карточки визита','Подсказки «потеряшки» и «не подтвердили»','Журнал с шагом 15 минут и свободными окнами'],sv:[['Маникюр с покрытием','90 мин','2 200 ₽'],['Педикюр','90 мин','2 800 ₽']],nt:['Повтор записи','Юлия Т. · маникюр через 3 недели','ср, 7 января, 12:00'],pk:['Постоянная клиентка','12 визитов за год',12,12],m:['Д','Дарья','мастер маникюра']},
+ cosmo:{f:['Курсы процедур с остатком и сроком','Расходники и аппараты у каждой услуги','История посещений с оплатами в карточке клиента'],sv:[['Чистка лица','60 мин','3 500 ₽'],['RF-лифтинг','45 мин','4 200 ₽']],nt:['Новая запись','Ольга С. · Пилинг','пт, 18 декабря, 11:30'],pk:['Курс пилингов','использовано 2 из 5',2,5],m:['Е','Елена','косметолог']},
+ brows:{f:['Своя ссылка онлайн-записи для каждой соцсети','Переписка из соцсетей прямо в CRM','Источник записи виден в сделке и в «Каналах»'],sv:[['Наращивание ресниц','120 мин','3 000 ₽'],['Коррекция бровей','30 мин','900 ₽']],nt:['Instagram','Карина Д.: «Есть окно в субботу?»','сейчас'],pk:['Сделка из Instagram','Записан',3,4],m:['К','Ксения','бровист, лашмейкер']},
+ spa:{f:['Абонементы с заморозкой и продлением','Рассрочка с графиком платежей','Продажа абонемента прямо в записи'],sv:[['Лимфодренажный массаж','60 мин','3 400 ₽'],['Антицеллюлитный массаж','60 мин','3 200 ₽']],nt:['Заморозка','Абонемент 10 сеансов','срок сдвинется на дни заморозки'],pk:['Абонемент · 10 сеансов','использовано 4 из 10',4,10],m:['Н','Наталья','массажист']},
+ barber:{f:['Журнал «время × мастера» на день и неделю','Зарплата процентом, особые ставки и премия за план','Продажа товаров прямо в записи'],sv:[['Мужская стрижка','45 мин','1 800 ₽'],['Борода','30 мин','1 000 ₽']],nt:['Зарплата за декабрь','40% от услуг и 10% от товаров','64 300 ₽'],pk:['План на месяц','выполнен на 70%',7,10],m:['А','Артём','барбер']},
+ laser:{f:['Абонементы с остатком процедур, заморозкой и рассрочкой','Аппараты и расходники у каждой услуги','Подсказка «заканчивается абонемент» напомнит предложить новый'],sv:[['Подмышки','30 мин','1 800 ₽'],['Ноги полностью','90 мин','6 900 ₽']],nt:['Новая запись','Анна В. · Глубокое бикини','чт, 17 декабря, 18:00'],pk:['Абонемент · Глубокое бикини','использовано 5 из 8',5,8],m:['И','Ирина','мастер лазерной эпиляции']},
+ net:{f:['«Вся сеть» и каждый филиал в журнале и отчётах','Одна карточка клиента на все филиалы','Итоги по филиалам в «Обзоре сети», «Финансах» и «Каналах»'],sv:[['Центральный','38 записей сегодня','148 000 ₽'],['Южный','31 запись сегодня','121 000 ₽']],nt:['Обзор сети','выручка и визиты по филиалам','за любой период'],pk:['Клиентка была в 3 филиалах','14 визитов по сети',3,4],m:['Ф','Все филиалы','одна база клиентов']}};
+let nK='salon',nTouched=false;
+function nSel(k){nK=k;$$('#n-list .nb').forEach(b=>{const on=b.dataset.n===k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});const N=NI[k];
+ $('#n-feat').innerHTML=N.f.map(t=>`<li>${ic('check')}${esc(t)}</li>`).join('');
+ $('#n-stage').innerHTML=`<span class="bgf" aria-hidden="true">${ic('flower-2')}</span><span class="rg" aria-hidden="true"></span>
+ <div class="ncd s1"><small>Услуги</small>${N.sv.map(([a,b,c])=>`<div class="sr"><span>${esc(a)}<small>${esc(b)}</small></span><b>${esc(c)}</b></div>`).join('')}<span class="mini-b">Записаться</span></div>
+ <div class="ncd s2"><span class="ico">${ic('bell')}</span><span><b>${esc(N.nt[0])}</b>${esc(N.nt[1])}<br><small>${esc(N.nt[2])}</small></span></div>
+ <div class="ncd s3"><b>${esc(N.pk[0])}</b><small>${esc(N.pk[1])}</small><div class="dots" style="--k:${N.pk[3]}">${Array.from({length:N.pk[3]},(_,i)=>`<i class="${i<N.pk[2]?'u':''}"></i>`).join('')}</div></div>
+ <div class="ncd s4"><span class="av">${esc(N.m[0])}</span><span><b>${esc(N.m[1])}</b><small>${esc(N.m[2])}</small></span></div>`}
+$('#n-list').addEventListener('click',e=>{const b=e.target.closest('.nb');if(!b)return;nTouched=true;nSel(b.dataset.n)});
+$('#n-list').addEventListener('keydown',e=>{const bs=$$('#n-list .nb'),k=bs.findIndex(x=>x.dataset.n===nK);let n=null;if(e.key==='ArrowRight'||e.key==='ArrowDown')n=(k+1)%bs.length;if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=(k-1+bs.length)%bs.length;if(n!==null){e.preventDefault();nTouched=true;nSel(bs[n].dataset.n);bs[n].focus()}});
+nSel('salon');
+const nIn=seen($('#niches'));
+setInterval(()=>{if(RM||nTouched||!nIn())return;const ks=Object.keys(NI);nSel(ks[(ks.indexOf(nK)+1)%ks.length])},5000);
+
+/* сделки: доска */
+const FN={base:{t:'Новые клиенты',s:[['Новая заявка','#8a99a6'],['В работе','#3b82c4'],['Записан','#7c5cc4'],['Подтвердил','#2aa198'],['Пришёл','#2e8b57'],['Купил абонемент','#1f7a6b'],['Отказ','#c2365f']]},
+ first:{t:'Повторные визиты',s:[['Пора записать','#8a99a6'],['Связались','#3b82c4'],['Записан','#7c5cc4'],['Пришёл','#2e8b57'],['Отказ','#c2365f']]}};
+const DL={base:[['Ольга С.','Маникюр','Сайт',0,3900],['Карина Д.','Педикюр','ВКонтакте',0,3200],['Яна О.','Чистка лица','Авито',0,3900],['Анна В.','Окрашивание','Telegram',1,6900],['Елена Ф.','Массаж лица','Instagram',1,2600],['Марина К.','Маникюр и педикюр','Рекомендация',2,5200],['Юлия Т.','Стрижка','Яндекс карты',2,4200],['Татьяна Ж.','Спина','Сайт',3,3600],['Ксения Б.','Маникюр','Telegram',4,1800],['Светлана П.','Окрашивание','Своя база',5,24000],['Наталья Е.','Педикюр','2ГИС',6,3200]],
+ first:[['Полина Г.','Чистка лица','Сайт',0,3900],['Алина Р.','Маникюр','Яндекс карты',0,1800],['Виктория Н.','Педикюр','ВКонтакте',1,3200],['Дарья М.','Окрашивание','Telegram',2,6900],['Яна О.','Массаж лица','Авито',3,2600],['Екатерина Л.','Маникюр','Instagram',4,1800]]};
+const deals={};Object.keys(DL).forEach(f=>deals[f]=DL[f].map(([n,s,src,st,v],i)=>({id:f+i,n,s,src,st,v,t:['9:12','10:40','11:05','вчера','12 дек','11 дек','10 дек'][i%7]})));
+let kf='base',touched=false;const board=$('#board');
+function kbDraw(flash){const F=FN[kf],all=deals[kf];$('#kb-title').textContent=`${all.length} сделок · ${rub(all.reduce((a,d)=>a+d.v,0))}`;
+ board.innerHTML=F.s.map(([t,c],si)=>{const ds=deals[kf].filter(d=>d.st===si);return`<div class="col" data-s="${si}"><div class="col-h"><span class="dot" style="background:${c}"></span>${t}<span class="n">${ds.length}</span></div><div class="col-sum">${rub(ds.reduce((a,d)=>a+d.v,0))}</div>${ds.map(d=>`<div class="dl${d.id===flash?' flash':''}" tabindex="0" role="button" aria-haspopup="listbox" data-id="${d.id}" aria-label="${esc(d.n)}, ${esc(d.s)}, этап ${esc(t)}"><b>${esc(d.n)}</b><span class="sv">${esc(d.s)}</span><span class="ft"><span class="src">${esc(d.src)}</span><span>${d.t}</span></span></div>`).join('')}</div>`}).join('')}
+function moveDeal(id,si){const d=deals[kf].find(x=>x.id===id);if(!d||d.st===si)return;d.st=si;d.t='сейчас';kbDraw(id);const el=board.querySelector(`[data-id="${id}"]`);if(el){const bc=board.getBoundingClientRect(),r=el.getBoundingClientRect();if(r.left<bc.left||r.right>bc.right)board.scrollTo({left:board.scrollLeft+r.left-bc.left-40,behavior:RM?'auto':'smooth'})}}
+$('#kb-f').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;kf=b.dataset.v;touched=true;$$('#kb-f button').forEach(x=>x.setAttribute('aria-pressed',x===b));board.scrollLeft=0;kbDraw()});
+let fm=null;function closeFM(){if(fm){fm.remove();fm=null}}
+function openFM(card){closeFM();const d=deals[kf].find(x=>x.id===card.dataset.id);const r=card.getBoundingClientRect();fm=document.createElement('ul');fm.className='fm';fm.setAttribute('role','listbox');
+ fm.innerHTML=`<li class="fmh" aria-disabled="true">Перенести на этап</li>`+FN[kf].s.map(([t,c],i)=>`<li role="option" data-s="${i}" aria-selected="${i===d.st}"><span><i style="background:${c}"></i>${t}</span></li>`).join('');document.body.append(fm);
+ const w=Math.max(250,r.width);fm.style.width=w+'px';let left=Math.min(Math.max(8,r.left),innerWidth-w-8);fm.style.left=left+'px';fm.style.top=(r.bottom+6)+'px';fm.style.maxHeight=Math.max(160,innerHeight-r.bottom-16)+'px';
+ const it=$$('li[role=option]',fm);let k=d.st;it[k].classList.add('kb');
+ fm.addEventListener('click',e=>{const li=e.target.closest('li[data-s]');if(!li)return;const id=card.dataset.id;closeFM();moveDeal(id,+li.dataset.s);board.querySelector(`[data-id="${id}"]`)?.focus()});
+ fm.kb=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();it[k].classList.remove('kb');k=(k+(e.key==='ArrowDown'?1:-1)+it.length)%it.length;it[k].classList.add('kb');it[k].scrollIntoView({block:'nearest'})}if(e.key==='Enter'){e.preventDefault();it[k].click()}};}
+addEventListener('scroll',()=>closeFM(),{passive:true});board.addEventListener('scroll',()=>closeFM(),{passive:true});addEventListener('resize',()=>closeFM());
+document.addEventListener('keydown',e=>{if(fm&&fm.kb)fm.kb(e)});
+let drag=null;
+board.addEventListener('pointerdown',e=>{const c=e.target.closest('.dl');if(!c||e.button>0)return;touched=true;drag={c,x:e.clientX,y:e.clientY,id:c.dataset.id,on:false,pid:e.pointerId,touch:e.pointerType!=='mouse',t:null};
+ if(drag.touch)drag.t=setTimeout(()=>{if(drag&&!drag.on)startDrag(e.clientX,e.clientY)},320)});
+function startDrag(x,y){const c=drag.c,r=c.getBoundingClientRect();drag.on=true;drag.dx=x-r.left;drag.dy=y-r.top;const g=c.cloneNode(true);g.classList.add('ghost');g.style.width=r.width+'px';g.style.left=r.left+'px';g.style.top=r.top+'px';document.body.append(g);drag.g=g;c.classList.add('drag');closeFM();try{c.setPointerCapture(drag.pid)}catch(_){}}
+addEventListener('pointermove',e=>{if(!drag)return;if(!drag.on){if(drag.touch){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>8){clearTimeout(drag.t);drag=null}return}if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;startDrag(e.clientX,e.clientY)}
+ drag.g.style.left=(e.clientX-drag.dx)+'px';drag.g.style.top=(e.clientY-drag.dy)+'px';const col=document.elementFromPoint(e.clientX,e.clientY)?.closest('.col');$$('.col',board).forEach(x=>x.classList.toggle('over',x===col));
+ const br=board.getBoundingClientRect();if(e.clientX>br.right-50)board.scrollLeft+=12;if(e.clientX<br.left+50)board.scrollLeft-=12});
+board.addEventListener('touchmove',e=>{if(drag&&drag.on)e.preventDefault()},{passive:false});
+const endDrag=e=>{if(!drag)return;clearTimeout(drag.t);const d=drag;drag=null;if(!d.on){if(e.type==='pointerup')openFM(d.c);return}
+ const col=document.elementFromPoint(e.clientX,e.clientY)?.closest('.col');d.g.remove();$$('.col',board).forEach(x=>x.classList.remove('over'));d.c.classList.remove('drag');if(col&&board.contains(col))moveDeal(d.id,+col.dataset.s)};
+addEventListener('pointerup',endDrag);addEventListener('pointercancel',e=>{if(drag&&drag.on)endDrag(e);else if(drag){clearTimeout(drag.t);drag=null}});
+board.addEventListener('keydown',e=>{const c=e.target.closest('.dl');if(!c)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();if(fm)return;openFM(c)}});
+board.addEventListener('contextmenu',e=>{if(e.target.closest('.dl'))e.preventDefault()});
+kbDraw();
+const kbIn=seen($('#p-deals'));
+setInterval(()=>{if(RM||touched||!kbIn()||kf!=='base')return;const cand=deals.base.filter(d=>d.st<5);const d=cand[Math.floor(Math.random()*cand.length)];if(d)moveDeal(d.id,d.st+1)},3200);
+
+/* онлайн-запись */
+const BA={'Центральный':'ул. Мира, 12','Северный':'пр. Победы, 48','Южный':'ул. Садовая, 7','Западный':'ул. Лесная, 25'};
+const BM={'Центральный':['Ирина','Дарья','Полина'],'Северный':['Анастасия','Виктория','Елена'],'Южный':['Ксения','Мария','София'],'Западный':['Вероника','Наталья','Таисия']};
+const bk={s:0,b:null,m:null,sv:new Set(),d:1,t:null,src:'Сайт'};
+const BKT=[['Филиал','Онлайн-запись'],['Мастер',''],['Услуги',''],['Дата и время',''],['Готово','']];
+function bkDraw(anim){const B=$('#bk-body');let h='';
+ if(bk.s===0)h=BR.map(b=>`<button class="op" aria-pressed="${bk.b===b}" data-v="${b}"><span class="av" style="background:var(--sky);color:var(--info)">${ic('flower-2')}</span><span>${b}<small>${BA[b]}</small></span></button>`).join('');
+ if(bk.s===1)h=[['Любой мастер','ближайшее время сегодня в 14:00']].concat(BM[bk.b].map((m,i)=>[m,['мастер маникюра','старший мастер','косметолог'][i]])).map(([m,s])=>`<button class="op" aria-pressed="${bk.m===m}" data-v="${m}"><span class="av">${m==='Любой мастер'?ic('users'):m.slice(0,1)}</span><span>${m}<small>${s}</small></span></button>`).join('');
+ if(bk.s===2)h=SV.slice(0,7).map(([n,d,p])=>`<button class="op" aria-pressed="${bk.sv.has(n)}" data-v="${n}"><span class="bx">${ic('check')}</span><span>${n}<small>${d} мин</small></span><span class="pr2">${rub(p)}</span></button>`).join('');
+ if(bk.s===3){const r=rnd(hash(bk.b+bk.m+bk.d));h=`<div class="bk-days">${DAYS.slice(1,6).map(([w,d],i)=>`<button aria-pressed="${bk.d===i+1}" data-d="${i+1}">${w}<b>${d}</b></button>`).join('')}</div><div class="bk-sl">${['10:00','11:30','12:15','13:00','14:00','15:30','16:15','17:00','18:00','18:45','19:30','20:15'].map(t=>{const x=r()<.35||(bk.d===1&&t<'14:00');return`<button ${x?'disabled':''} aria-pressed="${bk.t===t}" data-t="${t}">${t}</button>`}).join('')}</div>`}
+ if(bk.s===4){const sum=SV.filter(s=>bk.sv.has(s[0])).reduce((a,s)=>a+s[2],0);const D=DAYS[bk.d];h=`<div class="done"><span class="big">${ic('check')}</span><b>Вы записаны</b><span class="muted">Запись уже в журнале салона</span><div class="sumr"><div><span>Филиал</span><span>${bk.b}</span></div><div><span>Мастер</span><span>${bk.m}</span></div><div><span>Услуги</span><span>${[...bk.sv].join(', ')}</span></div><div><span>Когда</span><span>${D[0]}, ${D[1]} декабря, ${bk.t}</span></div><div><span>Сумма</span><span>${rub(sum)}</span></div></div></div>`}
+ B.innerHTML=h;if(anim){B.classList.remove('in');void B.offsetWidth;B.classList.add('in')}
+ $('#bk-t').textContent=BKT[bk.s][0];$('#bk-s').textContent=bk.s===0?BKT[0][1]:[bk.b,bk.m].filter(Boolean).join(' · ');
+ $('#bk-dots').innerHTML=[0,1,2,3].map(i=>`<i class="${i===Math.min(bk.s,3)?'on':''}"></i>`).join('');
+ $('#bk-back').style.visibility=bk.s>0&&bk.s<4?'visible':'hidden';
+ const n=$('#bk-next');const ok=[bk.b,bk.m,bk.sv.size,bk.t,1][bk.s];n.disabled=!ok;
+ const sum=SV.filter(s=>bk.sv.has(s[0])).reduce((a,s)=>a+s[2],0);n.textContent=bk.s===2&&sum?`Далее · ${rub(sum)}`:bk.s===3?'Записаться':bk.s===4?'Записаться ещё раз':'Далее'}
+$('#bk-body').addEventListener('click',e=>{const o=e.target.closest('[data-v],[data-d],[data-t]');if(!o||o.disabled)return;
+ if(bk.s===0){bk.b=o.dataset.v;bk.m=null;bk.t=null;bk.s=1;bkDraw(1);return}
+ if(bk.s===1){bk.m=o.dataset.v;bk.t=null;bk.s=2;bkDraw(1);return}
+ if(bk.s===2){const v=o.dataset.v;bk.sv.has(v)?bk.sv.delete(v):bk.sv.add(v);bkDraw();return}
+ if(bk.s===3){if(o.dataset.d){bk.d=+o.dataset.d;bk.t=null}else bk.t=o.dataset.t;bkDraw()}});
+const FEED=[[4,'18:00','Анна В.','Чистка лица','Центральный','Telegram'],[5,'11:30','Ольга С.','Маникюр','Северный','Instagram'],[6,'12:00','Карина Д.','Окрашивание','Южный','Сайт']];
+function feedDraw(nw){$('#bk-feed').innerHTML=FEED.slice(0,4).map((r,i)=>{const D=DAYS[r[0]];return`<div class="bfr${nw&&i===0?' fr':''}"><span class="tm">${D[0]}, ${D[1]} дек<br>${r[1]}</span><span><b>${esc(r[2])}</b><small>${esc(r[3])} · ${esc(r[4])}</small></span><span class="tg"><span class="src">${esc(r[5])}</span><span class="st">Записан</span></span></div>`}).join('')}
+feedDraw();
+$('#bk-next').addEventListener('click',()=>{if(bk.s===4){Object.assign(bk,{s:0,b:null,m:null,t:null,d:1});bk.sv.clear();bkDraw(1);return}
+ bk.s++;bkDraw(1);if(bk.s===4){FEED.unshift([bk.d,bk.t,'Новый клиент',[...bk.sv].join(', '),bk.b,bk.src]);feedDraw(1)}});
+$('#bk-back').addEventListener('click',()=>{if(bk.s>0){bk.s--;bkDraw(1)}});
+dd('dd-src',v=>{bk.src=v;if(bk.s===4)$('#bk-next').click()});
+bkDraw();
+
+/* роли */
+const RL={owner:{n:'Собственник',c:[['layout-dashboard','Обзор сети','Выручка, визиты и средний чек всех филиалов'],['calculator','Расчёт зарплат','В меню только у собственника: начисления, премии, выплаты'],['settings-2','Настройки салона','Цены услуг, схемы мотивации, правила категорий, статьи расходов и правила воронки']]},
+ manager:{n:'Управляющая',c:[['ticket','Продление абонемента','Просроченный абонемент продлевают управляющая и собственник, с причиной и историей'],['building-2','Сотрудники','Карточки, смены, премии и удержания'],['wallet','Финансы','Кассы, долги по филиалам, расходы и перемещения']]},
+ admin:{n:'Администратор',c:[['calendar-days','Журнал филиала','Запись по шагам, статусы кнопками, «Пришёл» и оплата'],['ticket','Продажа в записи','Абонемент, сертификат и товар прямо в записи'],['message-circle','Переписка','Ответ клиенту с шаблонами, привязка чата к карточке']]},
+ call:{n:'Колл-центр',c:[['target','Новые заявки','Заявки с сайта, соцсетей и звонков в воронке'],['list-todo','Ответить клиенту','Задача на 30 минут, когда клиент написал'],['message-circle','Шаблоны сообщений','Адрес, подготовка, свободное время']]},
+ master:{n:'Мастер',big:1,c:[]}};
+let rlK='owner';
+function selRole(k){rlK=k;$$('#rl-list .rlb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===k));const R=RL[k];$('#rl-name').textContent=R.n;
+ let h=R.big?`<div class="rc big"><small>Зарплата · декабрь</small><span class="sum">86 420 ₽</span><small>Расчёт обновляется сам, по нему же считает собственник</small></div><div class="rc" style="display:block"><div class="mon"><div><span>Декабрь</span><b>86 420 ₽</b></div><div><span>Ноябрь</span><b>178 640 ₽</b></div><div><span>Октябрь</span><b>164 300 ₽</b></div></div></div>`:'';
+ h+=R.c.map(([i,t,s])=>`<div class="rc"><span class="ico">${ic(i)}</span><span><b>${t}</b><small>${s}</small></span></div>`).join('');
+ const b=$('#rl-body');b.innerHTML=h;b.classList.remove('in');void b.offsetWidth;b.classList.add('in')}
+$('#rl-list').addEventListener('click',e=>{const b=e.target.closest('.rlb');if(b)selRole(b.dataset.r)});
+$('#rl-dark').addEventListener('click',()=>{const p=$('#rl-phone');const on=!p.classList.contains('dk');p.classList.toggle('dk',on);$('#rl-dark').setAttribute('aria-pressed',on)});
+selRole('owner');
+
+/* подключения */
+const cl=$('#cloud');let ik=null;
+cl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ik=ik===b.dataset.k&&b.getAttribute('aria-pressed')==='true'?null:b.dataset.k;$$('#cloud button').forEach(x=>x.setAttribute('aria-pressed',x===b&&ik?'true':'false'));$$('#int-list li').forEach(l=>l.classList.toggle('on',l.dataset.k===ik))});
+$$('#cloud button').forEach(b=>b.setAttribute('aria-pressed','false'));
+
+icons();
+selTab('overview');
+}
+</script>
+</body>
+</html>
