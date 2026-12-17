@@ -60,7 +60,13 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .nv-b{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;border:0;background:none;font-size:15px;font-weight:500;text-decoration:none;color:var(--ink)}
 .nv-b:hover,.nv-b[aria-expanded=true]{background:var(--sky)}
 .nv-b svg{width:16px;height:16px;transition:transform .2s}.nv-b[aria-expanded=true] svg{transform:rotate(180deg)}
-.burger{display:none;place-items:center;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--panel);margin-left:auto}
+.lang{display:flex;gap:2px;padding:3px;border-radius:13px;background:var(--soft);border:1px solid var(--line);flex:none}
+.lang a{min-width:40px;height:36px;display:grid;place-items:center;border-radius:10px;font-weight:600;font-size:14px;letter-spacing:.3px;color:var(--ink2);text-decoration:none;transition:background .2s,color .2s}
+.lang a[aria-current]{background:var(--panel);color:var(--act);box-shadow:var(--sh2)}
+.lang a:not([aria-current]):hover{color:var(--ink);background:var(--sky)}
+.nv-b,.hd .btn{white-space:nowrap}
+.jr .hcell.tm{display:grid;place-items:center;color:var(--ink2)}.jr .hcell.tm svg{width:16px;height:16px}
+.burger{flex:none;display:none;place-items:center;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--panel);margin-left:auto}
 .mega{position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);width:min(1020px,calc(100% - 24px));background:var(--panel);border:1px solid var(--line);border-radius:24px;box-shadow:var(--sh);padding:20px;animation:drop .18s ease-out}
 .mega.nar{width:min(640px,calc(100% - 24px))}
 .mg-t{font-size:14px;color:var(--ink2);margin:4px 12px 8px}
@@ -653,7 +659,7 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:44px 0 36
  .hints{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:960px){
- .nav{display:none}.burger{display:grid}.hd .act.sm{display:none}
+ .nav{display:none}.burger{display:grid;margin-left:8px}.hd .act.sm{display:none}.lang{margin-left:auto}
  .hero-in,.bkw,.rl-in,.conn,.mv-in{grid-template-columns:minmax(0,1fr)}
  .stage{max-width:640px;width:100%;margin:8px auto 0}
  .sc{grid-template-columns:minmax(0,1fr);gap:16px}.sc-side h2{margin-bottom:16px}
@@ -702,6 +708,8 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:44px 0 36
 }
 @media (max-width:700px){#kb-f{display:flex;width:100%}#kb-f button{flex:1 1 0;padding-left:6px;padding-right:6px;white-space:nowrap;font-size:13.5px}.bkw .ph-wrap{order:-1}.bk-side{margin-top:6px}.bfr{grid-template-columns:auto minmax(0,1fr);gap:4px 12px}.bfr .tm{white-space:nowrap;padding:6px 8px;grid-row:span 2;align-self:start}.bfr .tg{flex-direction:row;justify-content:flex-start}}
 @media (max-width:420px){.fl.f4,.fl.f2{display:none}.logo small{display:none}}
+@media (min-width:961px) and (max-width:1100px){.logo small{display:none}.nv-b{padding:0 10px}.hd-in{gap:14px}}
+@media (max-width:380px){.hd-in{gap:10px}.lang a{min-width:34px;height:32px;font-size:13px}.burger{width:42px;height:42px}.logo b{font-size:21px}.tb{font-size:13px;gap:6px;padding-left:5px;padding-right:6px}.tb .ico{width:26px;height:26px;border-radius:8px}.tb .ico svg{width:15px;height:15px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.chart .draw,.pay-l .lnp{stroke-dashoffset:0}.m3 div,.rul span{opacity:1}.r.pop{opacity:1}.mrg .res{opacity:1}.ring2 .p{stroke-dashoffset:.3}}
 </style>
 </head>
@@ -714,6 +722,7 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:44px 0 36
    <div class="nv"><button class="nv-b" data-open="m-role" aria-expanded="false" aria-controls="m-role">Для кого<i data-i="chevron-down"></i></button></div>
    <a class="nv-b" href="#connections" data-go="connections">Подключения</a>
   </nav>
+  <div class="lang" role="group" aria-label="Язык"><a href="index.html" lang="ru" aria-current="page">RU</a><a href="az/index.html" lang="az" hreflang="az">AZ</a></div>
   <button class="btn act sm" data-go="sec:booking">Попробовать запись</button>
   <button class="burger" id="burger" data-open="m-mob" aria-expanded="false" aria-controls="m-mob" aria-label="Меню"><i data-i="menu"></i></button>
  </div>
@@ -1163,7 +1172,7 @@ function chart(svg,series,xl,o={}){const W=svg.clientWidth;if(!W)return;const H=
  const ends=[];
  series.forEach(s=>{const p=s.v.map((v,i)=>[x(i),y(v)]);g+=`<path class="ln${s.dash||RM?'':' draw'}" pathLength="1" d="${smooth(p)}" style="stroke:${s.c}${s.dash?';stroke-dasharray:6 6;stroke-width:2':''}"/>`;const lp=p[p.length-1];if(!s.dash)g+=`<circle cx="${lp[0].toFixed(1)}" cy="${lp[1].toFixed(1)}" r="4" style="fill:${s.c}"/>`;ends.push({y:lp[1],x:lp[0],s})});
  ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<17)ends[i].y=ends[i-1].y+17;const over=ends.length?ends[ends.length-1].y-(H-B):0;if(over>0)ends.forEach(e=>e.y-=over);
- ends.forEach(e=>{if(e.s.label)g+=`<text class="lb" x="${(o.lx?e.x+10:W-R+12).toFixed(1)}" y="${(e.y+4).toFixed(1)}" style="fill:${e.s.c}">${esc(e.s.label)}</text>`});
+ ends.forEach(e=>{if(!e.s.label)return;const inL=o.lx&&e.x>W-70;g+=`<text class="lb" x="${(inL?e.x-10:o.lx?e.x+10:W-R+12).toFixed(1)}" y="${(inL?e.y-10:e.y+4).toFixed(1)}"${inL?' text-anchor="end"':''} style="fill:${e.s.c}">${esc(e.s.label)}</text>`});
  svg.innerHTML=g}
 const watch=(svg,fn)=>{const ro=new ResizeObserver(fn);ro.observe(svg)};
 
@@ -1189,7 +1198,7 @@ const hm=m=>`${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart
 $('#j-days').innerHTML=DAYS.map(([w,d],i)=>`<button aria-pressed="${i===jDay}" class="${i===1?'td':''}" data-d="${i}">${w}<b>${d}</b></button>`).join('');
 $('#j-days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;jDay=+b.dataset.d;$$('#j-days button').forEach(x=>x.setAttribute('aria-pressed',x===b));jDraw(true)});
 function jDraw(anim){const cols=jBr==='all'?BR.map(b=>[MS[b][0],b]):MS[jBr].map(m=>[m,jBr]);const S0=600,S1=900;let sum=0,cnt=0,nw=0;
- let h=`<div class="hcell">Время</div>`+cols.map(([m,b])=>`<div class="hcell">${esc(m)}<small>${jBr==='all'?esc(b):'смена'}</small></div>`).join('');
+ let h=`<div class="hcell tm" aria-label="Время">${ic('clock-3')}</div>`+cols.map(([m,b])=>`<div class="hcell">${esc(m)}<small>${jBr==='all'?esc(b):'смена'}</small></div>`).join('');
  h+=`<div class="tcol">${[600,660,720,780,840].map(t=>`<span style="top:${((t-S0)/(S1-S0)*100+1.5).toFixed(1)}%">${hm(t)}</span>`).join('')}</div>`;
  cols.forEach(([m,b],ci)=>{const r=rnd(hash(b+m+jDay));const start=[600,600,630,660,720][Math.floor(r()*5)];let col=`<div class="jcol" style="background-size:100% 20%">`;
   if(start>S0)col+=`<div class="off" style="height:${((start-S0)/(S1-S0)*100).toFixed(1)}%"></div>`;
