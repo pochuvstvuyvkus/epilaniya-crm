@@ -15,8 +15,8 @@ PRE = [
     ("const rub=n=>fmt(n)+' ₽'", "const rub=n=>fmt(n/50)+' ₼'"),
     ('+7 900 000-00-00', '+994 50 000 00 00'),
     ('+7 900 000-00-01', '+994 50 000 00 01'),
-    ('<div class="lang" role="group" aria-label="Язык"><a href="index.html" lang="ru" aria-current="page">RU</a><a href="az/index.html" lang="az" hreflang="az">AZ</a></div>',
-     '<div class="lang" role="group" aria-label="Dil"><a href="../index.html" lang="ru" hreflang="ru">RU</a><a href="index.html" lang="az" aria-current="page">AZ</a></div>'),
+    ('<div class="lang" role="group" aria-label="Язык"><a href="./" lang="ru" aria-current="page">RU</a><a href="az/" lang="az" hreflang="az">AZ</a></div>',
+     '<div class="lang" role="group" aria-label="Dil"><a href="../" lang="ru" hreflang="ru">RU</a><a href="./" lang="az" aria-current="page">AZ</a></div>'),
 ]
 tr = json.load(open(os.path.join(HERE, 'az.json'), encoding='utf-8'))
 # длинные фразы, внутри которых есть «CRM для …», переводятся целиком до замен ниже
